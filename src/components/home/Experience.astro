@@ -1,0 +1,37 @@
+---
+import type { HomeContent } from "../../data/home";
+
+interface Props {
+	t: HomeContent["experience"];
+}
+const { t } = Astro.props;
+---
+
+<section id="experience" aria-labelledby="experience-title">
+	<h2 id="experience-title" class="display">{t.title}</h2>
+	<ol>
+		{
+			t.jobs.map((job) => (
+				<li>
+					<p class="dates">{job.dates}</p>
+					<div>
+						<h3 class="display">{job.role}</h3>
+						<p class="place">{job.place}</p>
+					</div>
+					<p>{job.impact}</p>
+				</li>
+			))
+		}
+	</ol>
+</section>
+
+<style>
+	section { margin-top: 12px; padding: clamp(24px, 4.4vw, 56px); border-radius: var(--radius); background: var(--mustard); }
+	h2 { margin-bottom: clamp(16px, 3vw, 32px); }
+	li { display: grid; grid-template-columns: 3fr 5fr 7fr; gap: 6px 32px; padding: 20px 0; border-top: 2px solid var(--ink); font-size: 17px; line-height: 1.45; }
+	h3 { font-size: 26px; }
+	.dates, .place { font-weight: 600; }
+	@media (max-width: 760px) {
+		li { grid-template-columns: minmax(0, 1fr); padding: 16px 0; }
+	}
+</style>

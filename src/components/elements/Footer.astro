@@ -1,5 +1,5 @@
 ---
-import { links } from "../../data/links";
+import { cvHref, cvName, links } from "../../data/links";
 import { home, type Lang } from "../../data/home";
 
 interface Props {
@@ -8,23 +8,32 @@ interface Props {
 const { lang } = Astro.props;
 const t = home[lang].contact;
 const { email, linkedin, github, whatsapp } = links;
-const cvHref = "/Frontend Engineer - Lucas Zarandon.pdf";
 ---
 
 <footer id="contact">
-	<h2 class="display">{t.title}</h2>
-	<a class="email" href={email.href}>{email.label}</a>
+	<div class="ask">
+		<h2 class="display">{t.title}</h2>
+		<p>{t.text}</p>
+	</div>
+	<div class="actions">
+		<a class="write" href={email.href}>{t.write}</a>
+		<a href={cvHref} hreflang="en" download={cvName}>{t.cv}</a>
+	</div>
 	<ul aria-label={t.links}>
+		<li><a class="link" href={email.href}>{email.label}</a></li>
 		<li><a class="link" href={linkedin.href}>LinkedIn</a></li>
 		<li><a class="link" href={github.href}>GitHub</a></li>
 		<li><a class="link" href={whatsapp.href}>WhatsApp</a></li>
-		<li><a class="link" href={cvHref} hreflang="en" download="Lucas Zarandon - Frontend Engineer.pdf">{t.cv}</a></li>
 	</ul>
 </footer>
 
 <style>
 	footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; margin: 12px 0 24px; padding: clamp(28px, 4vw, 48px); border-radius: var(--radius); background: var(--blue); color: var(--cream); }
 	h2.display { font-size: clamp(38px, 5vw, 64px); }
-	.email { padding: 16px 24px; border-radius: 999px; background: var(--lime); color: var(--ink); font-size: 17px; font-weight: 600; }
+	.ask { flex: 1 1 min(100%, 460px); }
+	.ask p { margin-top: 12px; font-size: 20px; line-height: 1.4; }
+	.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+	.actions a { padding: 14px 24px; border: 2px solid var(--cream); border-radius: 999px; font-size: 17px; font-weight: 600; }
+	.actions .write { border-color: var(--lime); background: var(--lime); color: var(--ink); }
 	ul { display: flex; flex-wrap: wrap; gap: 0 28px; width: 100%; }
 </style>

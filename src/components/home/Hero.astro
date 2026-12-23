@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import portrait from "../../assets/portraits/estudio.png";
-import { links } from "../../data/links";
+import { cvHref, cvName, links } from "../../data/links";
 import type { HomeContent } from "../../data/home";
 import StepIcon from "./StepIcon.astro";
 
@@ -12,8 +12,20 @@ const { t } = Astro.props;
 const steps = ["paper", "digital", "automatic", "ai"] as const;
 ---
 
-<h1 id="top" class="sr-only">{t.hero.heading}</h1>
+<div class="intro">
+	<div>
+		<h1 id="top" class="display"><span class="sr-only">Lucas Zarandón, </span>{t.hero.role}</h1>
+		<p>{t.hero.intro}</p>
+		<p class="stack">{t.hero.stack}</p>
+	</div>
+	<div class="actions">
+		<a class="primary" href={links.email.href}>{t.hero.cta}</a>
+		<a href={cvHref} hreflang="en" download={cvName}>{t.hero.cv}</a>
+	</div>
+</div>
+
 <div class="tiles">
+	<p class="sr-only">{t.hero.tagline}</p>
 	<p class:list={["tile", "from", t.hero.from.length > 3 && "from--long"]} aria-hidden="true">{t.hero.from}</p>
 	<p class="tile paper" aria-hidden="true">
 		{[...t.hero.paper].map((letter, i) => <span style={`--i:${i}`}>{letter}</span>)}
@@ -25,11 +37,6 @@ const steps = ["paper", "digital", "automatic", "ai"] as const;
 	<p class="tile ai" aria-hidden="true">
 		{[...t.hero.ai].map((letter, i) => <span style={`--i:${i}`}>{letter}</span>)}
 	</p>
-</div>
-
-<div class="intro">
-	<p>{t.hero.intro}</p>
-	<a href={links.email.href}>{t.hero.cta}</a>
 </div>
 
 <nav class="steps" aria-label={t.steps.label}>
@@ -45,27 +52,32 @@ const steps = ["paper", "digital", "automatic", "ai"] as const;
 
 <style>
 	.tiles { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px; }
-	.tile { display: flex; align-items: end; min-height: 236px; padding: 24px 32px 32px; border-radius: var(--radius); overflow: hidden; white-space: nowrap; line-height: 0.88; }
+	.tile { display: flex; align-items: end; min-height: 200px; padding: 20px 30px 26px; border-radius: var(--radius); overflow: hidden; white-space: nowrap; line-height: 0.88; }
 	.tile span { display: inline-block; }
 	.from { grid-column: span 4; background: var(--blue); color: var(--cream); font-size: clamp(72px, 9vw, 115px); font-weight: 900; font-stretch: 125%; letter-spacing: -0.05em; animation: stretch 9s ease-in-out infinite; }
-	.paper { grid-column: span 5; background: repeating-linear-gradient(var(--paper) 0 38px, #dcd0b2 38px 40px); font-family: "Saira Extra Condensed", sans-serif; font-size: clamp(116px, 16.6vw, 212px); font-weight: 800; }
+	.paper { grid-column: span 5; background: repeating-linear-gradient(var(--paper) 0 38px, #dcd0b2 38px 40px); font-family: "Saira Extra Condensed", sans-serif; font-size: clamp(112px, 14.6vw, 186px); font-weight: 800; }
 	.paper span { animation: build 8s ease-in-out calc(var(--i) * 0.14s) infinite; }
 	.to { grid-column: span 3; background: var(--pink); color: var(--blue); font-family: var(--display); font-size: clamp(110px, 15vw, 192px); font-weight: 800; letter-spacing: -0.03em; }
 	.to--long { font-size: clamp(96px, 9.8vw, 125px); }
-	.ai { grid-column: span 6; background: var(--lime); font-size: clamp(120px, 17vw, 218px); font-weight: 900; font-stretch: 125%; letter-spacing: -0.04em; }
+	.ai { grid-column: span 6; background: var(--lime); font-size: clamp(116px, 15vw, 190px); font-weight: 900; font-stretch: 125%; letter-spacing: -0.04em; }
 	.ai span { animation: hop 5s ease-in-out calc(var(--i) * 0.2s) infinite; }
 	.portrait { position: relative; grid-column: span 3; grid-row: span 2; background: var(--mustard); border-radius: var(--radius); overflow: hidden; }
 	.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; padding-top: 28px; }
 
-	.intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px 48px; padding: 44px 8px 28px; }
-	.intro p { flex: 1 1 320px; max-width: 35em; font-size: clamp(20px, 1.9vw, 24px); line-height: 1.4; }
-	.intro a { border: 2px solid var(--ink); border-radius: 999px; padding: 13px 22px; font-size: 17px; font-weight: 600; transition: background 0.2s, color 0.2s; }
-	.intro a:hover { background: var(--ink); color: var(--cream); }
+	.intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 48px; padding: 10px 8px 22px; }
+	.intro > div:first-child { flex: 1 1 320px; }
+	h1 { font-size: clamp(32px, 4vw, 50px); letter-spacing: -0.01em; }
+	.intro p { max-width: 44em; margin-top: 10px; font-size: clamp(17px, 1.5vw, 19px); line-height: 1.4; }
+	.intro .stack { margin-top: 8px; font-weight: 700; }
+	.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+	.actions a { border: 2px solid var(--ink); border-radius: 999px; padding: 12px 20px; font-size: 17px; font-weight: 600; transition: background 0.2s, color 0.2s; }
+	.actions .primary, .actions a:hover { background: var(--ink); color: var(--cream); }
+	.actions .primary:hover { background: var(--blue); border-color: var(--blue); }
 
 	.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; margin-top: 28px; }
 	.step { display: flex; flex-direction: column; align-items: center; }
 	.step :global(.step-icon) { width: clamp(52px, 9vw, 116px); height: clamp(52px, 9vw, 116px); margin-bottom: 8px; animation: climb 8s ease-in-out calc(var(--i) * 1.1s) infinite; }
-	.step > span { width: 100%; height: calc(84px + var(--i) * 62px); padding: 14px clamp(6px, 1.6vw, 22px); font-family: var(--display); font-weight: 800; font-size: clamp(14px, 2.7vw, 34px); line-height: 1.05; }
+	.step > span { width: 100%; height: calc(64px + var(--i) * 34px); padding: 14px clamp(6px, 1.6vw, 22px); font-family: var(--display); font-weight: 800; font-size: clamp(14px, 2.7vw, 34px); line-height: 1.05; }
 	.step--paper > span { background: var(--paper); }
 	.step--digital > span { background: var(--blue); color: var(--cream); }
 	.step--automatic > span { background: var(--pink); }
@@ -73,7 +85,7 @@ const steps = ["paper", "digital", "automatic", "ai"] as const;
 
 	@media (max-width: 900px) {
 		.tiles { gap: 8px; }
-		.tile { min-height: 33vw; padding: 14px; border-radius: 20px; }
+		.tile { min-height: 29vw; padding: 14px; border-radius: 20px; }
 		.from, .to { grid-column: span 5; }
 		.paper, .ai { grid-column: span 7; }
 		.from { font-size: 16.5vw; }
@@ -82,7 +94,7 @@ const steps = ["paper", "digital", "automatic", "ai"] as const;
 		.to { font-size: 25vw; }
 		.to--long { font-size: 19vw; }
 		.ai { font-size: 28vw; }
-		.portrait { order: 9; grid-column: 1 / -1; grid-row: auto; height: min(96vw, 620px); border-radius: 20px; }
+		.portrait { order: 9; grid-column: 1 / -1; grid-row: auto; height: min(88vw, 560px); border-radius: 20px; }
 		.portrait img { object-position: 50% 0; }
 	}
 

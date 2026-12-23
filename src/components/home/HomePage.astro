@@ -4,6 +4,7 @@ import { home, type Lang } from "../../data/home";
 import Ai from "./Ai.astro";
 import Automatic from "./Automatic.astro";
 import Digital from "./Digital.astro";
+import Experience from "./Experience.astro";
 import Hero from "./Hero.astro";
 import Paper from "./Paper.astro";
 import Teacher from "./Teacher.astro";
@@ -15,11 +16,12 @@ const { lang } = Astro.props;
 const t = home[lang];
 ---
 
-<Layout lang={lang} title={t.meta.title} description={t.meta.description} translated>
+<Layout lang={lang} title={t.meta.title} description={t.meta.description} alternates={{ es: "/", en: "/en/" }}>
 	<Hero t={t} />
-	<Paper t={t.paper} />
-	<Digital t={t.digital} />
+	<Paper lang={lang} t={t.paper} />
+	<Digital lang={lang} t={t.digital} />
 	<Automatic t={t.automatic} />
 	<Ai t={t.ai} />
+	<Experience t={t.experience} />
 	<Teacher t={t.teacher} />
 </Layout>

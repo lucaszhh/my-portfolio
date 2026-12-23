@@ -1,11 +1,13 @@
 ---
-import type { HomeContent } from "../../data/home";
+import { caseHref } from "../../data/cases";
+import type { HomeContent, Lang } from "../../data/home";
 import Chapter from "./Chapter.astro";
 
 interface Props {
+	lang: Lang;
 	t: HomeContent["paper"];
 }
-const { t } = Astro.props;
+const { lang, t } = Astro.props;
 ---
 
 <Chapter step="paper" title={t.title} lede={t.lede}>
@@ -18,7 +20,7 @@ const { t } = Astro.props;
 			</ul>
 			<p class="links">
 				<a class="link" href="https://mxm.mendoza.gov.ar/">{t.link}</a>
-				<a class="link" href="/case-studies/mendoza-por-mi" hreflang="en">{t.caseLink}</a>
+				<a class="link" href={caseHref(lang, "mendoza-por-mi")}>{t.caseLink}</a>
 			</p>
 		</div>
 		<div class="visuals">

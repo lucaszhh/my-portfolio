@@ -1,15 +1,18 @@
 ---
+import { cvHref, cvName } from "../../data/links";
 import { home, type Lang } from "../../data/home";
 
 interface Props {
 	lang: Lang;
+	/** La misma página en cada idioma. */
+	alternates: Record<Lang, string>;
 }
-const { lang } = Astro.props;
+const { lang, alternates } = Astro.props;
 const t = home[lang].nav;
 const base = lang === "es" ? "/" : "/en/";
 const languages = [
-	{ code: "es", name: "Español", href: "/" },
-	{ code: "en", name: "English", href: "/en/" },
+	{ code: "es", name: "Español", href: alternates.es },
+	{ code: "en", name: "English", href: alternates.en },
 ] as const;
 ---
 
@@ -17,8 +20,9 @@ const languages = [
 	<a class="name" href={base}>Lucas Zarandón</a>
 	<nav aria-label={t.label}>
 		<a href={`${base}#paper`}>{t.story}</a>
-		<a href={`${base}#about`}>{t.about}</a>
+		<a href={`${base}#experience`}>{t.experience}</a>
 		<a href="#contact">{t.contact}</a>
+		<a href={cvHref} hreflang="en" download={cvName}>{t.cv}</a>
 	</nav>
 	<ul aria-label={t.language}>
 		{
@@ -36,11 +40,11 @@ const languages = [
 <style>
 	header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; padding: 14px 8px; font-size: 16px; font-weight: 500; }
 	.name { margin-right: auto; padding: 12px 0; font-size: 17px; font-weight: 700; }
-	nav { display: flex; gap: 28px; }
+	nav { display: flex; gap: clamp(16px, 2.4vw, 28px); }
 	nav a { padding: 13px 0; }
 	nav a:hover, .name:hover { color: var(--blue); }
 	ul { display: flex; border: 2px solid var(--ink); border-radius: 999px; padding: 2px; }
-	li a { display: grid; place-items: center; min-width: 44px; min-height: 40px; border-radius: 999px; font-weight: 700; }
+	li a { display: grid; place-items: center; min-width: 44px; min-height: 44px; border-radius: 999px; font-weight: 700; }
 	li a[aria-current] { background: var(--ink); color: var(--cream); }
 	@media (max-width: 640px) {
 		nav { order: 3; width: 100%; }

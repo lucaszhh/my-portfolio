@@ -4,8 +4,8 @@ type Point = { title: string; text: string };
 
 export interface HomeContent {
 	meta: { title: string; description: string };
-	nav: { label: string; story: string; about: string; contact: string; language: string };
-	hero: { heading: string; from: string; paper: string; to: string; ai: string; intro: string; cta: string; portraitAlt: string };
+	nav: { label: string; story: string; experience: string; contact: string; cv: string; language: string };
+	hero: { role: string; tagline: string; stack: string; cv: string; from: string; paper: string; to: string; ai: string; intro: string; cta: string; portraitAlt: string };
 	steps: { label: string; paper: string; digital: string; automatic: string; ai: string };
 	paper: {
 		title: string; lede: string; heading: string; text: string; points: Point[];
@@ -13,10 +13,10 @@ export interface HomeContent {
 	};
 	digital: {
 		title: string; lede: string;
-		cumbre: { heading: string; text: string[]; link: string; caseLink: string };
-		animals: { condor: string; choique: string; vizcacha: string; lechucita: string };
+		cumbre: { heading: string; text: string[]; link: string; caseLink: string; shotAlt: string };
+		animals: { choique: string; lechucita: string };
 		onaf: { heading: string; text: string; link: string; drawingAlt: string };
-		local: string;
+		local: { heading: string; oroNegro: string; fuego: string; rincon: string };
 	};
 	automatic: {
 		title: string; lede: string;
@@ -28,21 +28,25 @@ export interface HomeContent {
 		demo: { question: string; reply: string; ticketLabel: string; ticket: string; result: string; note: string };
 	};
 	teacher: { title: string; text: string };
-	contact: { title: string; links: string; cv: string };
+	experience: { title: string; jobs: { role: string; place: string; dates: string; impact: string }[] };
+	contact: { title: string; text: string; write: string; links: string; cv: string };
 }
 
 export const home: Record<Lang, HomeContent> = {
 	es: {
 		meta: {
-			title: "Lucas Zarandón: del papel a la IA",
+			title: "Lucas Zarandón, frontend con foco en producto",
 			description:
-				"Lidero el frontend de Mendoza por Mí. Ayudo a que los productos dejen el papel, den gusto de usar y aprovechen la IA.",
+				"Frontend con foco en producto. Lidero el frontend de Mendoza por Mí, una app con más de 600.000 usuarios. React, Next.js y TypeScript.",
 		},
-		nav: { label: "Principal", story: "Historia", about: "Sobre mí", contact: "Contacto", language: "Idioma" },
+		nav: { label: "Principal", story: "Historia", experience: "Experiencia", contact: "Contacto", cv: "CV", language: "Idioma" },
 		hero: {
-			heading: "Del papel a la IA",
+			role: "Frontend con foco en producto",
+			tagline: "Del papel a la IA",
+			stack: "React · Next.js · TypeScript",
+			cv: "Descargar CV",
 			from: "Del", paper: "PAPEL", to: "a la", ai: "IA.",
-			intro: "Ese es el camino que ayudo a recorrer. Soy Lucas, lidero el frontend de Mendoza por Mí, con un ojo en el producto y el otro en lo que la IA puede hacer después.",
+			intro: "Construí, en un equipo de dos desarrolladores, una plataforma que llegó a más de 400 instituciones educativas. Hoy lidero el frontend de una app con más de 600.000 usuarios.",
 			cta: "Escribime",
 			portraitAlt: "Lucas mirando a cámara con una sonrisa leve, camisa crema abierta y remera blanca",
 		},
@@ -51,7 +55,7 @@ export const home: Record<Lang, HomeContent> = {
 			title: "Primero, sacar el\u00a0papel",
 			lede: "Un trámite puede ser un formulario, una cola y un viaje a una oficina. Mendoza por Mí lleva trámites, turnos, pagos y documentos a tu celular.",
 			heading: "Lidero su frontend",
-			text: "Elegí este proyecto porque quiero construir cosas que ayuden al lugar donde vivo.",
+			text: "Somos siete desarrolladores. Estoy a cargo del frontend, el sistema de diseño y el chatbot. Elegí este proyecto porque ayuda al lugar donde vivo.",
 			points: [
 				{ title: "Un buscador para todo.", text: "La gente busca lo que necesita sin saber qué oficina lo maneja." },
 				{ title: "Muchas entradas.", text: "El buscador, el menú y el chatbot llevan al mismo lugar." },
@@ -59,7 +63,7 @@ export const home: Record<Lang, HomeContent> = {
 				{ title: "Accesible.", text: "Ayudas para quienes ven, leen o se mueven distinto." },
 			],
 			link: "Ver Mendoza por Mí",
-			caseLink: "Caso técnico, en inglés",
+			caseLink: "Cómo lo hicimos",
 			dotsAlt: "600 puntos, cada uno representa mil usuarios",
 			dotsCaption: "Más de 600.000 personas. Cada punto son mil.",
 			paths: ["Buscador", "Menú", "Chatbot"],
@@ -69,27 +73,28 @@ export const home: Record<Lang, HomeContent> = {
 			title: "Después, que dé gusto\u00a0usarlo",
 			lede: "Pasar algo a una pantalla no alcanza. Tiene que sentirse hecho para la gente que lo usa.",
 			cumbre: {
-				heading: "Cumbre, con un cóndor de profe",
+				heading: "Cumbre, inglés con acento mendocino",
 				text: [
-					"Quería un lugar donde cualquiera pudiera aprender a programar por su cuenta. La idea creció, se volvió una forma de aprender inglés, y entre dos la llevamos de cero a producción.",
-					"Los profes son los animales de Mendoza. Hoy funciona en más de 600 escuelas, con más de 60.000 usuarios.",
+					"Una plataforma para aprender inglés en las escuelas de Mendoza, con personajes inspirados en la fauna local. La hicimos desde cero entre dos desarrolladores, una diseñadora UX/UI y una artista visual.",
+					"Arranqué el backend en Django y el frontend en Next.js, y desarrollé 27 tipos de actividades que se corrigen solas. En mi etapa llegó a más de 400 instituciones educativas y 40.000 usuarios.",
 				],
 				link: "Ver Cumbre",
-				caseLink: "Caso técnico, en inglés",
+				caseLink: "Cómo lo hicimos",
+				shotAlt: "Pantalla de Cumbre con tarjetas de actividades: verdadero o falso, crucigrama y palabreo",
 			},
-			animals: {
-				condor: "Un cóndor con las alas abiertas",
-				choique: "Un choique",
-				vizcacha: "Una vizcacha de orejas largas",
-				lechucita: "Una lechucita vizcachera",
-			},
+			animals: { choique: "Un choique", lechucita: "Una lechucita vizcachera" },
 			onaf: {
 				heading: "ONAF, una cara nueva para 14 años de trabajo",
 				text: "Un observatorio universitario de niñez, adolescencia y familia. Aseguré su WordPress y ahora rehago en React lo que ven los lectores. El equipo sigue con el panel que ya conoce.",
 				link: "Leer ONAF",
 				drawingAlt: "Dibujo de una nota con un gráfico",
 			},
-			local: "También para negocios de acá:",
+			local: {
+				heading: "También para negocios de acá",
+				oroNegro: "Venta de pasajes turísticos con Mercado Pago. Cientos de ventas por semana.",
+				fuego: "Carta digital con QR y un panel para cambiar productos y precios.",
+				rincon: "Reservas para una bodega, con pagos en dólares.",
+			},
 		},
 		automatic: {
 			title: "Luego, dejar de repetir",
@@ -101,7 +106,7 @@ export const home: Record<Lang, HomeContent> = {
 			},
 			agents: {
 				heading: "Un orquestador, muchos especialistas",
-				text: "Cada agente tiene una sola tarea y su propio conocimiento. Una persona aprueba el plan antes de escribir código.",
+				text: "Hice 16 de las 23 skills y 9 de los 10 flujos de agentes que usa el equipo todos los días. Una persona aprueba el plan antes de escribir código.",
 				lead: "Orquestador",
 				leadText: "Lee la tarea, elige al especialista, revisa el resultado",
 				list: [
@@ -116,8 +121,8 @@ export const home: Record<Lang, HomeContent> = {
 		ai: {
 			title: "Ahora, que\u00a0aprenda",
 			lede: "Sin papel, con el producto andando y la rutina automatizada, la IA tiene dónde apoyarse.",
-			heading: "Estoy tomando el chatbot",
-			text: "El equipo confía en mí para la IA, así que me estoy haciendo cargo de lo que sabe el asistente de Mendoza por Mí y de cómo responde.",
+			heading: "Lidero el chatbot",
+			text: "Estoy a cargo de lo que sabe el asistente de Mendoza por Mí y de cómo responde.",
 			points: [
 				{ title: "Conocimiento.", text: "Escribo y mantengo la documentación que lee." },
 				{ title: "Respuestas.", text: "Defino las reglas y la lógica detrás de cada una." },
@@ -137,19 +142,35 @@ export const home: Record<Lang, HomeContent> = {
 			title: "Antes de todo esto, fui profe",
 			text: "Les enseñé a programar a más de 400 personas. En un aula ves enseguida cuando alguien se pierde. Sigo construyendo con esa cara en mente.",
 		},
-		contact: { title: "¿Qué te queda en papel?", links: "Otros lugares donde encontrarme", cv: "CV en inglés" },
+		experience: {
+			title: "Dónde trabajé",
+			jobs: [
+				{ role: "Referente de frontend", place: "Necta, Mendoza por Mí", dates: "Ago. 2025 a hoy", impact: "Migración de Vite a Next.js, sistema de diseño de 46 componentes y chatbot, en una app con más de 600.000 usuarios." },
+				{ role: "Frontend y backend", place: "Necta, Cumbre", dates: "Sept. 2024 a ago. 2025", impact: "Plataforma educativa desde cero, con 27 tipos de actividades que se corrigen solas." },
+				{ role: "Desarrollo de productos", place: "Freelance", dates: "Mar. 2024 a hoy", impact: "ONAF, venta de pasajes, cartas digitales y reservas, desde el pedido hasta la puesta en marcha." },
+				{ role: "Profesor de programación", place: "Municipalidad de Godoy Cruz", dates: "Oct. 2022 a sept. 2024", impact: "Cuatro cursos de desarrollo web certificados por la UTN, con más de 400 estudiantes." },
+			],
+		},
+		contact: {
+			title: "¿Buscás frontend con criterio de producto?",
+			text: "Contame qué están construyendo y dónde se traba.",
+			write: "Escribime", links: "Otros lugares donde encontrarme", cv: "Descargar CV",
+		},
 	},
 	en: {
 		meta: {
-			title: "Lucas Zarandón: from paper to AI",
+			title: "Lucas Zarandón, frontend with a product mindset",
 			description:
-				"Frontend lead at Mendoza por Mí. I help products leave paper behind, become worth using and make good use of AI.",
+				"Frontend with a product mindset. I lead the frontend of Mendoza por Mí, an app with 600,000+ users. React, Next.js and TypeScript.",
 		},
-		nav: { label: "Main", story: "Story", about: "About", contact: "Contact", language: "Language" },
+		nav: { label: "Main", story: "Story", experience: "Experience", contact: "Contact", cv: "Résumé", language: "Language" },
 		hero: {
-			heading: "From paper to AI",
+			role: "Frontend with a product mindset",
+			tagline: "From paper to AI",
+			stack: "React · Next.js · TypeScript",
+			cv: "Download résumé",
 			from: "From", paper: "PAPER", to: "to", ai: "AI.",
-			intro: "That’s the path I help products walk. I’m Lucas, frontend lead at Mendoza por Mí, with one eye on product and the other on what AI can do next.",
+			intro: "In a team of two developers, I built a platform that reached 400+ educational institutions. Today I lead the frontend of an app with 600,000+ users.",
 			cta: "Get in touch",
 			portraitAlt: "Lucas looking at the camera with a slight smile, in an open cream shirt over a white tee",
 		},
@@ -158,7 +179,7 @@ export const home: Record<Lang, HomeContent> = {
 			title: "First, take the paper\u00a0away",
 			lede: "A procedure can mean a form, a queue and a trip to an office. Mendoza por Mí brings procedures, appointments, payments and documents to your phone.",
 			heading: "I lead its frontend",
-			text: "I chose this project because I want to build things that help the place I live in.",
+			text: "We are seven developers. I’m in charge of the frontend, the design system and the chatbot. I chose this project because it helps the place I live in.",
 			points: [
 				{ title: "One search for everything.", text: "People look for what they need without knowing which office owns it." },
 				{ title: "Many ways in.", text: "The search, the menu and the chatbot lead to the same place." },
@@ -166,7 +187,7 @@ export const home: Record<Lang, HomeContent> = {
 				{ title: "Accessible.", text: "Help for people who see, read or move differently." },
 			],
 			link: "Visit Mendoza por Mí",
-			caseLink: "Technical case study",
+			caseLink: "How we did it",
 			dotsAlt: "600 dots, each one standing for a thousand users",
 			dotsCaption: "600,000+ people. One dot is a thousand of them.",
 			paths: ["Search", "Menu", "Chatbot"],
@@ -176,27 +197,28 @@ export const home: Record<Lang, HomeContent> = {
 			title: "Then, make it worth\u00a0using",
 			lede: "Moving something to a screen is not enough. It has to feel like it was made for the people who use it.",
 			cumbre: {
-				heading: "Cumbre, with a condor for a teacher",
+				heading: "Cumbre, English with a Mendoza accent",
 				text: [
-					"I wanted a place where people could teach themselves to code. The idea grew into learning English, and two of us built it from scratch and took it to production.",
-					"Its teachers are the animals of Mendoza. Today it runs in 600+ schools, with more than 60,000 users.",
+					"A platform for learning English in Mendoza’s schools, with characters inspired by local wildlife. We built it from scratch: two developers, a UX/UI designer and a visual artist.",
+					"I started the Django backend and the Next.js frontend, and built 27 types of self-grading activities. During my time there it reached 400+ educational institutions and 40,000 users.",
 				],
 				link: "Visit Cumbre",
-				caseLink: "Technical case study",
+				caseLink: "How we did it",
+				shotAlt: "Cumbre screen with activity cards: true or false, crossword and word guess",
 			},
-			animals: {
-				condor: "A condor with open wings",
-				choique: "A choique, the small rhea of the Andes",
-				vizcacha: "A viscacha with long ears",
-				lechucita: "A burrowing owl",
-			},
+			animals: { choique: "A choique, the small rhea of the Andes", lechucita: "A burrowing owl" },
 			onaf: {
 				heading: "ONAF, a new face for 14 years of work",
 				text: "A university observatory of childhood, adolescence and family. I secured its WordPress, and now I’m rebuilding what readers see in React. The team keeps the admin it already knows.",
 				link: "Read ONAF",
 				drawingAlt: "Drawing of an article with a chart",
 			},
-			local: "Also built for local businesses:",
+			local: {
+				heading: "Also for local businesses",
+				oroNegro: "Tourist transport tickets with Mercado Pago. Hundreds of sales a week.",
+				fuego: "A QR menu with a panel to change products and prices.",
+				rincon: "Bookings for a winery, with payments in US dollars.",
+			},
 		},
 		automatic: {
 			title: "Next, stop repeating yourself",
@@ -208,7 +230,7 @@ export const home: Record<Lang, HomeContent> = {
 			},
 			agents: {
 				heading: "One orchestrator, many specialists",
-				text: "Each agent has one job and its own knowledge. A person approves the plan before any code is written.",
+				text: "I built 16 of the 23 skills and 9 of the 10 agent workflows the team uses every day. A person approves the plan before any code is written.",
 				lead: "Orchestrator",
 				leadText: "Reads the task, picks the specialist, checks the result",
 				list: [
@@ -223,8 +245,8 @@ export const home: Record<Lang, HomeContent> = {
 		ai: {
 			title: "Now, let it\u00a0learn",
 			lede: "With the paper gone, the product in place and the routine automated, AI has something solid to stand on.",
-			heading: "I’m taking on the chatbot",
-			text: "The team trusts me with AI, so I’m taking charge of what the Mendoza por Mí assistant knows and how it answers.",
+			heading: "I lead the chatbot",
+			text: "I’m in charge of what the Mendoza por Mí assistant knows and how it answers.",
 			points: [
 				{ title: "Knowledge.", text: "I write and maintain the documentation it reads." },
 				{ title: "Answers.", text: "I shape the rules and the logic behind each reply." },
@@ -244,6 +266,19 @@ export const home: Record<Lang, HomeContent> = {
 			title: "Before all this, I was a teacher",
 			text: "I taught 400+ people to code. In a classroom you see right away when someone gets lost. I still build with that face in mind.",
 		},
-		contact: { title: "What’s still on paper?", links: "Other places to find me", cv: "Résumé" },
+		experience: {
+			title: "Where I’ve worked",
+			jobs: [
+				{ role: "Frontend lead", place: "Necta, Mendoza por Mí", dates: "Aug 2025 to today", impact: "Vite to Next.js migration, a 46-component design system and the chatbot, in an app with 600,000+ users." },
+				{ role: "Frontend and backend", place: "Necta, Cumbre", dates: "Sep 2024 to Aug 2025", impact: "A learning platform from scratch, with 27 types of self-grading activities." },
+				{ role: "Product development", place: "Freelance", dates: "Mar 2024 to today", impact: "ONAF, ticket sales, digital menus and bookings, from first request to launch." },
+				{ role: "Programming teacher", place: "City of Godoy Cruz", dates: "Oct 2022 to Sep 2024", impact: "Four web development courses certified by UTN, with 400+ students." },
+			],
+		},
+		contact: {
+			title: "Looking for frontend with product judgment?",
+			text: "Tell me what you’re building and where it gets stuck.",
+			write: "Get in touch", links: "Other places to find me", cv: "Download résumé",
+		},
 	},
 };

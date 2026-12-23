@@ -11,14 +11,14 @@ interface Props {
 	title: string;
 	description: string;
 	lang?: Lang;
-	/** La página existe en los dos idiomas (solo la portada). */
-	translated?: boolean;
+	/** La misma página en cada idioma, si existe. */
+	alternates?: Record<Lang, string>;
 	canonical?: string;
 	ogImage?: string;
 }
 
 const siteUrl = Astro.site ?? new URL("https://lucaszarandon.vercel.app");
-const { title, description, lang = "en", translated = false, canonical, ogImage = "/og.png" } = Astro.props;
+const { title, description, lang = "en", alternates, canonical, ogImage = "/og.png" } = Astro.props;
 const canonicalUrl = new URL(canonical ?? Astro.url.pathname, siteUrl).toString();
 const ogImageUrl = new URL(ogImage, siteUrl).toString();
 ---
@@ -35,11 +35,11 @@ const ogImageUrl = new URL(ogImage, siteUrl).toString();
 		<meta name="description" content={description} />
 		<link rel="canonical" href={canonicalUrl} />
 		{
-			translated && (
+			alternates && (
 				<>
-					<link rel="alternate" hreflang="es" href={new URL("/", siteUrl)} />
-					<link rel="alternate" hreflang="en" href={new URL("/en/", siteUrl)} />
-					<link rel="alternate" hreflang="x-default" href={new URL("/", siteUrl)} />
+					<link rel="alternate" hreflang="es" href={new URL(alternates.es, siteUrl)} />
+					<link rel="alternate" hreflang="en" href={new URL(alternates.en, siteUrl)} />
+					<link rel="alternate" hreflang="x-default" href={new URL(alternates.es, siteUrl)} />
 				</>
 			)
 		}
@@ -55,7 +55,7 @@ const ogImageUrl = new URL(ogImage, siteUrl).toString();
 	<body>
 		<a href="#main-content" class="skip">{lang === "es" ? "Saltar al contenido" : "Skip to content"}</a>
 		<div class="page">
-			<Header lang={lang} />
+			<Header lang={lang} alternates={alternates ?? { es: "/", en: "/en/" }} />
 			<main id="main-content">
 				<slot />
 			</main>

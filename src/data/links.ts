@@ -32,3 +32,6 @@ export const links: {
     external: true,
   },
 };
+
+export const cvHref = "/Frontend Engineer - Lucas Zarandon.pdf";
+export const cvName = "Lucas Zarandon - Frontend Engineer.pdf";

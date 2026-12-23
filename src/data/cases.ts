@@ -1,0 +1,176 @@
+import type { Lang } from "./home";
+
+export type CaseSlug = "mendoza-por-mi" | "cumbre";
+
+export const caseHref = (lang: Lang, slug: CaseSlug) => (lang === "es" ? `/casos/${slug}` : `/case-studies/${slug}`);
+
+interface CaseContent {
+	title: string;
+	summary: string;
+	site: { label: string; href: string };
+	stack: string[];
+	context: string[];
+	challenge: string[];
+	decisions: { title: string; text: string; cost?: string }[];
+	layers?: { title: string; before: string; items: { name: string; text: string }[] };
+	role?: { title: string; text: string }[];
+	results: string[];
+}
+
+export const labels: Record<Lang, { context: string; challenge: string; decisions: string; decisionsCost: string; cost: string; role: string; results: string; back: string; other: string }> = {
+	es: { context: "Contexto", challenge: "El desafío", decisions: "Qué decidimos", decisionsCost: "Qué decidimos y qué costó", cost: "Qué costó:", role: "Quién hizo qué", results: "Qué cambió", back: "Volver al inicio", other: "Otro caso:" },
+	en: { context: "Context", challenge: "The challenge", decisions: "What we decided", decisionsCost: "What we decided and what it cost", cost: "What it cost:", role: "Who did what", results: "What changed", back: "Back to home", other: "Another case:" },
+};
+
+export const cases: Record<CaseSlug, Record<Lang, CaseContent>> = {
+	"mendoza-por-mi": {
+		es: {
+			title: "Mendoza por Mí: de Vite a Next.js, módulo por módulo",
+			summary: "La app de la provincia para trámites, turnos y documentos, con más de 600.000 usuarios.",
+			site: { label: "Ver Mendoza por Mí", href: "https://mxm.mendoza.gov.ar/" },
+			stack: ["Next.js", "React", "TypeScript", "Material UI", "TanStack Query", "Zod", "NextAuth", "Keycloak"],
+			context: [
+				"Somos siete desarrolladores. El resto del equipo trabaja sobre todo en backend. Yo lidero el frontend, el sistema de diseño y el chatbot.",
+				"El frontend consume más de diez microservicios: turnos, trámites, encuestas, archivos, firma digital e identidad, entre otros.",
+			],
+			challenge: [
+				"La app estaba hecha en Vite. Cada pantalla pedía sus datos a su manera, combinando useState y useEffect, y la sesión vivía en Redux.",
+				"Con tantos servicios, había que ordenar cómo se piden los datos y sacar del navegador lo que toca la identidad del usuario. Sin frenar una app en uso.",
+			],
+			decisions: [
+				{
+					title: "Next.js en lugar de seguir con Vite",
+					text: "Las server actions pasan por nuestro servidor, y eso protege la identidad del usuario. Sumamos rutas anidadas por carpetas y seguimos en React, así que el equipo no empezaba de cero.",
+					cost: "la adaptación del equipo. Fue lo más difícil de toda la migración.",
+				},
+				{
+					title: "Migrar por módulos",
+					text: "Pasamos la app de a partes, no toda junta. Cuando empezamos, el equipo era más chico que hoy.",
+				},
+				{
+					title: "Un solo camino para pedir datos",
+					text: "Armamos un patrón de tres capas con TanStack Query, igual para todos los microservicios.",
+				},
+				{
+					title: "La sesión, fuera de Redux",
+					text: "La manejamos con NextAuth, conectado a Keycloak.",
+					cost: "mucha configuración repartida entre el middleware, el backend y el gateway.",
+				},
+			],
+			layers: {
+				title: "Las tres capas",
+				before: "Antes, cada componente tenía su propia función para traer datos.",
+				items: [
+					{ name: "Hook", text: "Lo que usa la pantalla. Entrega los datos con useQuery." },
+					{ name: "Servicio", text: "Llama a la API y maneja los errores." },
+					{ name: "Repositorio", text: "Un fetch común, con la configuración de cada backend." },
+				],
+			},
+			results: [
+				"Todo el frontend corre en Next.js y se conecta a más de diez microservicios con el mismo patrón.",
+				"La app móvil muestra este mismo frontend, dentro de una app hecha con React Native y Expo.",
+				"El sistema de diseño tiene 46 componentes y 184 tokens, y se instala como paquete de npm.",
+			],
+		},
+		en: {
+			title: "Mendoza por Mí: from Vite to Next.js, one module at a time",
+			summary: "The province’s app for procedures, appointments and documents, with 600,000+ users.",
+			site: { label: "Visit Mendoza por Mí", href: "https://mxm.mendoza.gov.ar/" },
+			stack: ["Next.js", "React", "TypeScript", "Material UI", "TanStack Query", "Zod", "NextAuth", "Keycloak"],
+			context: [
+				"We are seven developers. The rest of the team works mostly on the backend. I lead the frontend, the design system and the chatbot.",
+				"The frontend consumes more than ten microservices: appointments, procedures, surveys, files, digital signature and identity, among others.",
+			],
+			challenge: [
+				"The app was built with Vite. Each screen fetched its data in its own way, mixing useState and useEffect, and the session lived in Redux.",
+				"With that many services, we had to bring order to how data is fetched and move anything that touches the user’s identity out of the browser. Without stopping an app in use.",
+			],
+			decisions: [
+				{
+					title: "Next.js instead of staying on Vite",
+					text: "Server actions go through our own server, which protects the user’s identity. We also got folder-based nested routes and stayed in React, so the team wasn’t starting over.",
+					cost: "getting the team used to it. It was the hardest part of the whole migration.",
+				},
+				{
+					title: "Migrate module by module",
+					text: "We moved the app in parts, not all at once. The team was smaller than today when we started.",
+				},
+				{
+					title: "One way to fetch data",
+					text: "We built a three-layer pattern with TanStack Query, the same for every microservice.",
+				},
+				{
+					title: "The session, out of Redux",
+					text: "We handle it with NextAuth, connected to Keycloak.",
+					cost: "a lot of configuration spread across the middleware, the backend and the gateway.",
+				},
+			],
+			layers: {
+				title: "The three layers",
+				before: "Before, each component had its own function to fetch data.",
+				items: [
+					{ name: "Hook", text: "What the screen uses. It delivers the data with useQuery." },
+					{ name: "Service", text: "Calls the API and handles errors." },
+					{ name: "Repository", text: "A shared fetch, with the settings of each backend." },
+				],
+			},
+			results: [
+				"The whole frontend runs on Next.js and connects to more than ten microservices with the same pattern.",
+				"The mobile app shows this same frontend, inside an app built with React Native and Expo.",
+				"The design system has 46 components and 184 tokens, and installs as an npm package.",
+			],
+		},
+	},
+	cumbre: {
+		es: {
+			title: "Cumbre: 27 maneras de practicar inglés",
+			summary: "Una plataforma para aprender inglés en las escuelas de Mendoza, hecha desde cero.",
+			site: { label: "Ver Cumbre", href: "https://cumbre.mendoza.edu.ar/inicio" },
+			stack: ["Next.js", "React", "TypeScript", "Material UI", "CSS", "React Hook Form", "Zod", "Django REST Framework"],
+			context: [
+				"Los docentes asignan temas a sus cursos y ven el avance de cada estudiante. Los estudiantes leen, escuchan, practican y reciben la corrección en el momento.",
+				"Fuimos un equipo chico: dos desarrolladores, una diseñadora UX/UI y una artista visual.",
+			],
+			challenge: [
+				"Cada tema combina teoría y juegos muy distintos entre sí, y todos tienen que corregirse solos.",
+				"También tenía que verse como un mundo propio, con la fauna y los colores de Mendoza, y no como un formulario.",
+			],
+			decisions: [
+				{ title: "Un módulo de actividades", text: "Desarrollé el módulo de evaluaciones y 27 tipos de actividades: sopa de letras, crucigrama, memoria, ordenar oraciones, escuchar y repetir." },
+				{ title: "Nuestra propia librería de componentes", text: "Partimos de Material UI y armamos componentes propios sobre esa base, para respetar el diseño sin rehacer todo." },
+				{ title: "CSS nativo, también para animar", text: "Todos los estilos y las animaciones están hechos con CSS, sin librerías de animación." },
+			],
+			role: [
+				{ title: "Yo", text: "Arranqué el backend en Django con su API REST, y trabajé en el frontend en Next.js durante todo el proyecto." },
+				{ title: "El otro desarrollador", text: "Empezó en el frontend y después tomó el backend." },
+				{ title: "Diseño", text: "Una diseñadora hizo la experiencia y la interfaz. Una artista visual creó los personajes." },
+			],
+			results: ["En mi etapa llegó a más de 400 instituciones educativas y 40.000 usuarios.", "27 tipos de actividades que se corrigen solas."],
+		},
+		en: {
+			title: "Cumbre: 27 ways to practice English",
+			summary: "A platform for learning English in Mendoza’s schools, built from scratch.",
+			site: { label: "Visit Cumbre", href: "https://cumbre.mendoza.edu.ar/inicio" },
+			stack: ["Next.js", "React", "TypeScript", "Material UI", "CSS", "React Hook Form", "Zod", "Django REST Framework"],
+			context: [
+				"Teachers assign topics to their classes and see each student’s progress. Students read, listen, practice and get corrected right away.",
+				"We were a small team: two developers, a UX/UI designer and a visual artist.",
+			],
+			challenge: [
+				"Each topic combines theory with very different games, and all of them have to grade themselves.",
+				"It also had to feel like a world of its own, with Mendoza’s wildlife and colors, and not like a form.",
+			],
+			decisions: [
+				{ title: "An activities module", text: "I built the assessment module and 27 types of activities: word search, crossword, memory, sentence ordering, listen and repeat." },
+				{ title: "Our own component library", text: "We started from Material UI and built our own components on top, to respect the design without redoing everything." },
+				{ title: "Native CSS, for animation too", text: "All styles and animations are made with CSS, with no animation libraries." },
+			],
+			role: [
+				{ title: "Me", text: "I started the Django backend with its REST API, and worked on the Next.js frontend for the whole project." },
+				{ title: "The other developer", text: "Started on the frontend and later took over the backend." },
+				{ title: "Design", text: "A designer shaped the experience and the interface. A visual artist created the characters." },
+			],
+			results: ["During my time there it reached 400+ educational institutions and 40,000 users.", "27 types of activities that grade themselves."],
+		},
+	},
+};

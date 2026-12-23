@@ -1,0 +1,124 @@
+---
+import { Image } from "astro:assets";
+import activities from "../../assets/cases/cumbre-actividades.png";
+import topic from "../../assets/cases/cumbre-tema.png";
+import { caseHref, cases, labels, type CaseSlug } from "../../data/cases";
+import type { Lang } from "../../data/home";
+import Layout from "../../layouts/Layout.astro";
+
+interface Props {
+	lang: Lang;
+	slug: CaseSlug;
+}
+const { lang, slug } = Astro.props;
+const c = cases[slug][lang];
+const l = labels[lang];
+const otherSlug: CaseSlug = slug === "cumbre" ? "mendoza-por-mi" : "cumbre";
+const other = cases[otherSlug][lang];
+const shots =
+	slug === "cumbre"
+		? [
+				{ src: topic, alt: lang === "es" ? "Un tema de Cumbre: la teoría a la izquierda y sus actividades a la derecha" : "A Cumbre topic: theory on the left and its activities on the right" },
+				{ src: activities, alt: lang === "es" ? "Tarjetas de actividades de Cumbre: verdadero o falso, crucigrama y palabreo" : "Cumbre activity cards: true or false, crossword and word guess" },
+			]
+		: [];
+---
+
+<Layout
+	lang={lang}
+	title={`${c.title} | Lucas Zarandón`}
+	description={c.summary}
+	alternates={{ es: caseHref("es", slug), en: caseHref("en", slug) }}
+>
+	<article class={`case case--${slug}`}>
+		<header class="block head">
+			<h1 class="display">{c.title}</h1>
+			<p class="lede">{c.summary}</p>
+			<ul class="stack">{c.stack.map((item) => <li>{item}</li>)}</ul>
+			<a class="link" href={c.site.href}>{c.site.label}</a>
+		</header>
+
+		{shots.length > 0 && <div class="shots">{shots.map((shot) => <Image src={shot.src} alt={shot.alt} widths={[480, 760, 1150]} sizes="(max-width: 760px) 100vw, 620px" />)}</div>}
+
+		<div class="pair">
+			<section class="block paper"><h2 class="display">{l.context}</h2>{c.context.map((p) => <p>{p}</p>)}</section>
+			<section class="block pink"><h2 class="display">{l.challenge}</h2>{c.challenge.map((p) => <p>{p}</p>)}</section>
+		</div>
+
+		<section class="block open">
+			<h2 class="display">{c.decisions.some((d) => d.cost) ? l.decisionsCost : l.decisions}</h2>
+			<ul class:list={["decisions", c.decisions.length === 3 && "three"]}>
+				{c.decisions.map((d) => <li><h3 class="display">{d.title}</h3><p>{d.text}</p>{d.cost && <p class="cost"><strong>{l.cost}</strong> {d.cost}</p>}</li>)}
+			</ul>
+		</section>
+
+		{
+			c.layers && (
+				<section class="block ink">
+					<h2 class="display">{c.layers.title}</h2>
+					<p>{c.layers.before}</p>
+					<ol class="layers">{c.layers.items.map((item) => <li><h3 class="display">{item.name}</h3><p>{item.text}</p></li>)}</ol>
+				</section>
+			)
+		}
+		{
+			c.role && (
+				<section class="block ink">
+					<h2 class="display">{l.role}</h2>
+					<ul class="layers roles">{c.role.map((item) => <li><h3 class="display">{item.title}</h3><p>{item.text}</p></li>)}</ul>
+				</section>
+			)
+		}
+
+		<section class="block lime">
+			<h2 class="display">{l.results}</h2>
+			<ul class="results">{c.results.map((item) => <li>{item}</li>)}</ul>
+		</section>
+
+		<nav class="next" aria-label={l.other}>
+			<a class="link" href={lang === "es" ? "/" : "/en/"}>{l.back}</a>
+			<a class="link" href={caseHref(lang, otherSlug)}>{l.other} {other.title.split(":")[0]}</a>
+		</nav>
+	</article>
+</Layout>
+
+<style>
+	.case { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; font-size: 18px; line-height: 1.5; }
+	.block { padding: clamp(24px, 4.4vw, 56px); border-radius: var(--radius); }
+	.head, .ink { color: var(--cream); }
+	.head { background: var(--blue); }
+	.ink { background: var(--ink); }
+	.paper { background: var(--paper); }
+	.pink { background: var(--pink); }
+	.lime { background: var(--lime); }
+	.open { padding-inline: 8px; }
+	h1 { max-width: 16em; font-size: clamp(38px, 5.6vw, 72px); line-height: 1; letter-spacing: -0.015em; }
+	h2.display { margin-bottom: 16px; font-size: clamp(30px, 3.6vw, 46px); line-height: 1; }
+	h3 { font-size: 26px; }
+	.lede { max-width: 34em; margin: 18px 0; font-size: clamp(19px, 1.8vw, 22px); line-height: 1.4; }
+	.block > p { max-width: 40em; }
+	.block > p + p { margin-top: 12px; }
+	.stack { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+	.stack li { padding: 6px 14px; border-radius: 999px; background: var(--cream); color: var(--ink); font-size: 15px; font-weight: 600; }
+	.pair, .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+	.shots img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+	.decisions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 12px; }
+	@media (min-width: 1000px) { .decisions.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+	.decisions li { padding: 28px; border-radius: 20px; background: var(--paper); }
+	.decisions p { margin-top: 10px; font-size: 17px; }
+	.decisions .cost { padding-top: 10px; border-top: 1px solid #c9bb95; }
+	.layers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 24px; }
+	.layers li { position: relative; padding: 22px; border-radius: 20px; background: var(--cream); color: var(--ink); }
+	.layers p { margin-top: 8px; font-size: 16px; line-height: 1.4; }
+	.layers:not(.roles) li + li::before { content: ""; position: absolute; left: -32px; top: 50%; width: 32px; height: 3px; background: var(--lime); }
+	.roles { gap: 12px; }
+	.results { display: grid; gap: 14px; max-width: 34em; font-size: clamp(19px, 1.8vw, 22px); line-height: 1.4; font-weight: 500; }
+	.results li + li { padding-top: 14px; border-top: 2px solid var(--ink); }
+	.next { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 28px; padding: 20px 8px; }
+	@media (max-width: 760px) {
+		.pair, .shots, .layers { grid-template-columns: minmax(0, 1fr); }
+		.layers { gap: 12px; }
+		.layers:not(.roles) li + li::before { left: 50%; top: -12px; width: 3px; height: 12px; }
+		.layers.roles li + li::before { display: none; }
+	}
+</style>

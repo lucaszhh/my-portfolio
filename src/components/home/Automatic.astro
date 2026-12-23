@@ -59,7 +59,11 @@ const { t } = Astro.props;
 	h4 { font-size: 21px; font-weight: 700; margin-bottom: 8px; }
 	li p { font-size: 16px; line-height: 1.4; }
 	@media (max-width: 900px) {
-		ol { grid-template-columns: minmax(0, 1fr); margin-top: 12px; }
+		ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+		li { padding: 14px; }
+		h4 { font-size: 18px; }
+		.system svg { display: none; }
+		li:last-child { grid-column: 1 / -1; }
 		li::before { display: none; }
 	}
 	@keyframes lit { 0%, 16% { background: var(--lime); } 22%, 100% { background: var(--paper); } }
