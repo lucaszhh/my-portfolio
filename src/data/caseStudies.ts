@@ -39,7 +39,7 @@ export const caseStudies: CaseStudy[] = [
     results: [
       "27+ auto-graded activity types.",
       "Visual consistency across the whole platform.",
-      "Used by 400+ educational institutions.",
+      "Used in 600+ schools, with more than 60,000 users.",
     ],
     stack: [
       "Next.js",

@@ -1,0 +1,59 @@
+---
+import type { HomeContent } from "../../data/home";
+import Chapter from "./Chapter.astro";
+
+interface Props {
+	t: HomeContent["paper"];
+}
+const { t } = Astro.props;
+---
+
+<Chapter step="paper" title={t.title} lede={t.lede}>
+	<div class="columns">
+		<div>
+			<h3 class="display">{t.heading}</h3>
+			<p class="text">{t.text}</p>
+			<ul class="points">
+				{t.points.map((point) => <li><strong>{point.title}</strong> {point.text}</li>)}
+			</ul>
+			<p class="links">
+				<a class="link" href="https://mxm.mendoza.gov.ar/">{t.link}</a>
+				<a class="link" href="/case-studies/mendoza-por-mi" hreflang="en">{t.caseLink}</a>
+			</p>
+		</div>
+		<div class="visuals">
+			<div class="dots">
+				<svg role="img" aria-label={t.dotsAlt} viewBox="0 0 640 192">
+					<defs><pattern id="dots" width="16" height="12.8" patternUnits="userSpaceOnUse"><circle cx="8" cy="6.4" r="4.2" fill="#1A1610" /></pattern></defs>
+					<rect width="640" height="192" fill="url(#dots)" />
+				</svg>
+				<div class="wave" aria-hidden="true"></div>
+			</div>
+			<p class="caption">{t.dotsCaption}</p>
+			<div class="paths">
+				<ul>{t.paths.map((path, i) => <li style={`--i:${i}`}>{path}</li>)}</ul>
+				<svg aria-hidden="true" viewBox="0 0 360 46"><path d="M60 0c0 26 120 16 120 46M180 0v46M300 0c0 26-120 16-120 46" fill="none" stroke="#F5ECD9" stroke-width="2.5" /></svg>
+				<p class="display">{t.destination}</p>
+			</div>
+		</div>
+	</div>
+</Chapter>
+
+<style>
+	.columns { display: flex; flex-wrap: wrap; align-items: center; gap: 32px 48px; }
+	.columns > * { flex: 1 1 min(100%, 400px); min-width: 0; }
+	h3 { font-size: 34px; }
+	.text { margin: 10px 0 20px; }
+	.links { display: flex; flex-wrap: wrap; gap: 0 28px; }
+	.visuals { display: flex; flex-direction: column; gap: 24px; }
+	svg { display: block; width: 100%; height: auto; }
+	.dots { position: relative; overflow: hidden; }
+	.wave { position: absolute; inset: 0 auto 0 0; width: 24%; background: var(--red); mix-blend-mode: lighten; transform: translateX(-130%); animation: wave 7s ease-in-out infinite; }
+	.caption { font-size: 16px; font-weight: 500; }
+	.paths { background: var(--ink); border-radius: 20px; padding: 22px; }
+	.paths ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+	.paths li { background: var(--cream); border-radius: 999px; padding: 13px 4px; font-size: clamp(15px, 1.4vw, 17px); font-weight: 600; text-align: center; animation: path 6s ease calc(var(--i) * 2s) infinite; }
+	.paths p { background: var(--lime); border-radius: 14px; padding: 16px; font-size: 24px; text-align: center; }
+	@keyframes wave { 0%, 30%, 100% { transform: translateX(-130%); } 70% { transform: translateX(430%); } }
+	@keyframes path { 0%, 24% { background: var(--lime); } 34%, 90% { background: var(--cream); } 100% { background: var(--lime); } }
+</style>

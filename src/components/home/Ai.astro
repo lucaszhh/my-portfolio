@@ -1,0 +1,61 @@
+---
+import type { HomeContent } from "../../data/home";
+import Chapter from "./Chapter.astro";
+
+interface Props {
+	t: HomeContent["ai"];
+}
+const { t } = Astro.props;
+---
+
+<Chapter step="ai" title={t.title} lede={t.lede}>
+	<div class="columns">
+		<div>
+			<h3 class="display">{t.heading}</h3>
+			<p class="text">{t.text}</p>
+			<ul class="points">
+				{t.points.map((point) => <li><strong>{point.title}</strong> {point.text}</li>)}
+			</ul>
+		</div>
+		<div class="demo">
+			<div class="row">
+				<div class="chat">
+					<p class="question">{t.demo.question}</p>
+					<p class="reply">{t.demo.reply}</p>
+				</div>
+				<div class="wire" aria-hidden="true"></div>
+				<div class="ticket">
+					<p class="label">{t.demo.ticketLabel}</p>
+					<p>{t.demo.ticket}</p>
+				</div>
+			</div>
+			<p class="result display">{t.demo.result}</p>
+			<p class="note">{t.demo.note}</p>
+		</div>
+	</div>
+</Chapter>
+
+<style>
+	.columns { display: grid; grid-template-columns: 5fr 7fr; gap: 32px 40px; }
+	h3 { font-size: 36px; }
+	.text { margin: 10px 0 20px; }
+	.points { --rule: #4a453a; }
+	.demo { display: flex; flex-direction: column; justify-content: center; gap: 20px; font-size: 17px; line-height: 1.35; }
+	.row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 0; }
+	.chat { flex: 1 1 230px; display: flex; flex-direction: column; gap: 12px; }
+	.question, .reply { padding: 14px 18px; }
+	.question { align-self: flex-end; background: var(--blue); border-radius: 20px 20px 4px 20px; }
+	.reply { align-self: flex-start; background: #3a352a; border-radius: 20px 20px 20px 4px; }
+	.wire { flex: 0 0 72px; height: 4px; background: var(--lime); animation: link 9s ease-in-out infinite; }
+	.ticket { flex: 1 1 210px; padding: 18px 20px; border-radius: 16px; background: var(--paper); color: var(--ink); animation: nudge 9s ease-out infinite; }
+	.label { margin-bottom: 6px; font-size: 15px; font-weight: 600; }
+	.result { padding: 20px 24px; border-radius: 16px; background: var(--lime); color: var(--ink); font-size: 26px; line-height: 1.15; animation: solve 9s ease-out infinite; }
+	.note { font-size: 15px; color: #cfc5ae; }
+	@media (max-width: 900px) {
+		.columns { grid-template-columns: minmax(0, 1fr); }
+		.wire { display: none; }
+	}
+	@keyframes nudge { 0%, 46%, 62%, 100% { transform: none; } 54% { transform: translateX(10px); } }
+	@keyframes link { 0%, 40% { clip-path: inset(0 100% 0 0); } 52%, 95% { clip-path: inset(0); } 100% { clip-path: inset(0 100% 0 0); } }
+	@keyframes solve { 0%, 56% { opacity: 0; transform: scale(0.94); } 62%, 95% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+</style>

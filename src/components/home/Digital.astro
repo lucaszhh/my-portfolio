@@ -1,0 +1,89 @@
+---
+import type { HomeContent } from "../../data/home";
+import Animal, { type AnimalName } from "./Animal.astro";
+import Chapter from "./Chapter.astro";
+
+interface Props {
+	t: HomeContent["digital"];
+}
+const { t } = Astro.props;
+const animals: { name: AnimalName; label: string; color: string }[] = [
+	{ name: "condor", label: "Cóndor", color: "lime" },
+	{ name: "choique", label: "Choique", color: "pink" },
+	{ name: "vizcacha", label: "Vizcacha", color: "mustard" },
+	{ name: "lechucita", label: "Lechucita vizcachera", color: "cream" },
+];
+const local = [
+	{ name: "Oro Negro", href: "https://eloronegro.com.ar/" },
+	{ name: "Flores en Fuego", href: "https://menufuego.com" },
+	{ name: "Rincón del Malbec", href: "https://rincondelmalbec.com.ar/" },
+];
+---
+
+<Chapter step="digital" title={t.title} lede={t.lede}>
+	<div class="cumbre">
+		<div>
+			<h3 class="display">{t.cumbre.heading}</h3>
+			{t.cumbre.text.map((text) => <p class="text">{text}</p>)}
+			<p class="links">
+				<a class="link" href="https://cumbre.mendoza.edu.ar/inicio">{t.cumbre.link}</a>
+				<a class="link" href="/case-studies/cumbre" hreflang="en">{t.cumbre.caseLink}</a>
+			</p>
+		</div>
+		<ul class="animals">
+			{
+				animals.map(({ name, label, color }) => (
+					<li style={`background: var(--${color})`}>
+						<Animal name={name} label={t.animals[name]} />
+						<span lang="es">{label}</span>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+
+	<div class="onaf">
+		<div>
+			<h3 class="display">{t.onaf.heading}</h3>
+			<p class="text">{t.onaf.text}</p>
+			<a class="link" href="https://onaf.uda.edu.ar/">{t.onaf.link}</a>
+		</div>
+		<svg role="img" aria-label={t.onaf.drawingAlt} viewBox="0 0 200 240">
+			<rect width="200" height="240" rx="16" fill="#FFFBF1" />
+			<rect x="20" y="22" width="160" height="14" rx="4" fill="#1A1610" />
+			<rect x="20" y="44" width="110" height="14" rx="4" fill="#1A1610" />
+			<path d="M20 78h160M20 92h160M20 106h120" stroke="#C9BB95" stroke-width="5" stroke-linecap="round" />
+			<rect class="bar" x="22" y="172" width="30" height="46" rx="5" fill="#2B35F0" />
+			<rect class="bar" x="64" y="152" width="30" height="66" rx="5" fill="#F4472B" />
+			<rect class="bar" x="106" y="162" width="30" height="56" rx="5" fill="#E3A83C" />
+			<rect class="bar" x="148" y="132" width="30" height="86" rx="5" fill="#1A1610" />
+		</svg>
+	</div>
+
+	<div class="local">
+		<p>{t.local}</p>
+		{local.map((item) => <a class="link" href={item.href}>{item.name}</a>)}
+	</div>
+</Chapter>
+
+<style>
+	.cumbre, .onaf { display: flex; flex-wrap: wrap; align-items: center; }
+	.cumbre { gap: 32px 48px; }
+	.cumbre > * { flex: 1 1 min(100%, 390px); min-width: 0; }
+	.cumbre h3 { font-size: 40px; }
+	.cumbre .text { margin-top: 12px; font-size: 18px; }
+	.links { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 8px; }
+	.animals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+	.animals li { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px; border-radius: 20px; overflow: hidden; color: var(--ink); font-size: 16px; font-weight: 600; line-height: 1.2; text-align: center; }
+	.onaf { gap: 24px 40px; margin-top: 40px; padding: clamp(22px, 3vw, 36px); border-radius: 20px; background: var(--cream); color: var(--ink); }
+	.onaf > div { flex: 1 1 min(100%, 360px); }
+	.onaf h3 { font-size: 34px; }
+	.onaf .text { margin: 10px 0 8px; }
+	.onaf svg { flex: 0 1 200px; width: 200px; height: auto; }
+	.bar { transform-box: fill-box; transform-origin: bottom; animation: grow 6s ease infinite; }
+	.bar:nth-of-type(5) { animation-delay: 0.2s; }
+	.bar:nth-of-type(6) { animation-delay: 0.4s; }
+	.bar:nth-of-type(7) { animation-delay: 0.6s; }
+	.local { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; margin-top: 32px; font-size: 18px; }
+	@keyframes grow { 0%, 100% { transform: scaleY(0.25); } 22%, 80% { transform: none; } }
+</style>

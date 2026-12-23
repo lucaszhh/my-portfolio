@@ -1,0 +1,29 @@
+---
+export type AnimalName = "condor" | "choique" | "vizcacha" | "lechucita";
+interface Props {
+	name: AnimalName;
+	label: string;
+}
+const { name, label } = Astro.props;
+---
+
+<svg role="img" aria-label={label} viewBox="0 0 200 200">
+	{name === "condor" && (<g><g class="float"><g fill="none" stroke="#1A1610" stroke-width="13" stroke-linecap="round"><path d="M76 104C52 92 30 74 12 50" /><path d="M76 110C48 104 24 90 4 70" /><path d="M76 118C50 116 26 108 6 92" /><path d="M78 126C56 128 36 124 18 114" /><path d="M124 104c24-12 46-30 64-54" /><path d="M124 110c28-6 52-20 72-40" /><path d="M124 118c26-2 50-10 70-26" /><path d="M122 126c22 2 42-2 60-12" /></g><path d="M70 116C54 112 42 106 32 98M130 116c16-4 28-10 38-18" fill="none" stroke="#FFFBF1" stroke-width="8" stroke-linecap="round" /><path d="M66 112c0-18 14-30 34-30s34 12 34 30c0 26-10 44-16 58l-10-6-8 12-8-12-10 6c-6-14-16-32-16-58z" fill="#1A1610" /><circle cx="76" cy="94" r="10" fill="#FFFBF1" /><circle cx="88" cy="101" r="11" fill="#FFFBF1" /><circle cx="102" cy="103" r="11" fill="#FFFBF1" /><circle cx="115" cy="100" r="11" fill="#FFFBF1" /><circle cx="125" cy="93" r="10" fill="#FFFBF1" /><path d="M79 66c0-20 9-32 22-32s22 12 22 32c0 16-9 28-22 28S79 82 79 66z" fill="#B5655A" /><path d="M92 36c0-10 5-16 10-16s9 6 9 16z" fill="#7A3B34" /><g class="blink"><circle cx="92" cy="60" r="7" fill="#FFFBF1" /><circle cx="93" cy="60" r="3.6" fill="#1A1610" /></g><g class="blink"><circle cx="111" cy="60" r="7" fill="#FFFBF1" /><circle cx="112" cy="60" r="3.6" fill="#1A1610" /></g><path d="M93 70c6-4 12-4 17 0 0 8-1 14-4 20-2 4-5 4-6 0-4-6-7-12-7-20z" fill="#F5ECD9" /></g></g>)}
+	{name === "choique" && (<g><path d="M92 142l-4 46h-12M118 142l4 46h12" fill="none" stroke="#1A1610" stroke-width="6" stroke-linecap="round" /><path d="M44 116c8-30 44-40 74-26 24 11 34 34 18 48-18 16-64 16-82 4-8-5-13-14-10-26z" fill="#8A6A48" /><path d="M52 118c14 10 26 12 42 8M62 104c14 10 30 12 48 6" fill="none" stroke="#FFFBF1" stroke-width="5" stroke-linecap="round" /><g class="nod"><path d="M122 112C146 96 134 66 142 44" fill="none" stroke="#A98660" stroke-width="16" stroke-linecap="round" /><ellipse cx="146" cy="36" rx="19" ry="15" fill="#A98660" /><path d="M160 32l26 8-26 6z" fill="#1A1610" /><g class="blink"><circle cx="150" cy="32" r="7" fill="#FFFBF1" /><circle cx="151" cy="32" r="3.6" fill="#1A1610" /></g></g></g>)}
+	{name === "vizcacha" && (<g><g class="ears"><path d="M66 74C48 40 52 14 66 12c14 0 22 30 20 56z" fill="#77736C" /><path d="M134 74c18-34 14-60 0-62-14 0-22 30-20 56z" fill="#77736C" /><path d="M68 60c-8-20-8-34-2-38 7 2 10 18 10 34zM132 60c8-20 8-34 2-38-7 2-10 18-10 34z" fill="#FF9FD0" /></g><path d="M40 118c0-34 26-58 60-58s60 24 60 58c0 36-26 60-60 60s-60-24-60-60z" fill="#8F8B83" /><path d="M42 106c18-10 38-8 58 2 20-10 40-12 58-2 0 14-4 24-10 30-16-10-32-12-48-4-16-8-32-6-48 4-6-6-10-16-10-30z" fill="#1A1610" /><g class="blink"><circle cx="74" cy="114" r="10" fill="#FFFBF1" /><circle cx="75" cy="114" r="5" fill="#1A1610" /></g><g class="blink"><circle cx="126" cy="114" r="10" fill="#FFFBF1" /><circle cx="127" cy="114" r="5" fill="#1A1610" /></g><path d="M66 158c8-22 60-22 68 0-10 18-58 18-68 0z" fill="#FFFBF1" /><path d="M92 136h16l-8 9z" fill="#FF9FD0" /><path d="M95 150h10v9H95z" fill="#FFFBF1" stroke="#1A1610" stroke-width="2.5" /><path d="M58 146l-34-6M58 154l-34 6M142 146l34-6M142 154l34 6" stroke="#1A1610" stroke-width="3" stroke-linecap="round" /></g>)}
+	{name === "lechucita" && (<g><path d="M86 160v26M114 160v26M76 188h20M104 188h20" stroke="#1A1610" stroke-width="6" stroke-linecap="round" /><path d="M50 78c0-34 20-54 50-54s50 20 50 54v36c0 32-20 54-50 54s-50-22-50-54z" fill="#7A5230" /><ellipse cx="100" cy="140" rx="34" ry="27" fill="#D9BE94" /><path d="M82 128l6 6 6-6M106 128l6 6 6-6M94 140l6 6 6-6M80 146l6 6 6-6M108 146l6 6 6-6" fill="none" stroke="#7A5230" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M54 60c14-14 34-12 46 4 12-16 32-18 46-4-8-2-12 0-16 2H70c-4-2-8-4-16-2z" fill="#FFFBF1" /><g class="blink slow"><circle cx="78" cy="78" r="18" fill="#D3F03C" /><circle cx="122" cy="78" r="18" fill="#D3F03C" /><circle cx="78" cy="78" r="8" fill="#1A1610" /><circle cx="122" cy="78" r="8" fill="#1A1610" /></g><path d="M92 90h16l-8 15z" fill="#E3A83C" /></g>)}
+</svg>
+
+<style>
+	svg { width: 100%; max-width: 190px; height: auto; display: block; overflow: visible; }
+	.float { animation: float 4s ease-in-out infinite; }
+	.nod, .ears, .blink { transform-box: fill-box; }
+	.nod { transform-origin: 20% 100%; animation: nod 5s ease-in-out infinite; }
+	.ears { transform-origin: 50% 100%; animation: ears 4.5s ease-in-out infinite; }
+	.blink { transform-origin: center; animation: blink 5s infinite; }
+	.blink.slow { animation: blink 6s 1s infinite; }
+	@keyframes float { 50% { transform: translateY(-8px); } }
+	@keyframes nod { 0%, 55%, 100% { transform: none; } 70%, 80% { transform: rotate(12deg); } }
+	@keyframes ears { 0%, 80%, 100% { transform: none; } 86% { transform: scaleY(0.9); } 92% { transform: scaleY(1.05); } }
+	@keyframes blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(0.1); } }
+</style>

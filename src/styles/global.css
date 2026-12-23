@@ -1,0 +1,45 @@
+:root {
+	--ink: #1a1610;
+	--cream: #f5ecd9;
+	--paper: #fffbf1;
+	--blue: #2b35f0;
+	--lime: #d3f03c;
+	--red: #f4472b;
+	--pink: #ff9fd0;
+	--mustard: #e3a83c;
+	--radius: 28px;
+	--display: "Sansita", Georgia, serif;
+
+	/* Tokens que usa Tailwind en los casos de estudio (canales RGB). */
+	--bg: 245 236 217;
+	--surface: 255 251 241;
+	--raised: 255 251 241;
+	--line: 201 187 149;
+	--fg: 26 22 16;
+	--muted: 78 69 52;
+	--subtle: 106 95 72;
+	--accent: 43 53 240;
+	--accent-fg: 245 236 217;
+	--danger: 178 42 20;
+}
+
+html { scroll-behavior: smooth; background: var(--cream); }
+body { color: var(--ink); font-family: "Archivo Variable", system-ui, sans-serif; }
+section, footer { scroll-margin-top: 12px; }
+
+.display { font-family: var(--display); font-weight: 800; line-height: 1.05; word-spacing: 0.09em; text-wrap: balance; }
+h2.display { font-size: clamp(42px, 6.4vw, 82px); line-height: 0.96; letter-spacing: -0.015em; }
+.text { font-size: 17px; line-height: 1.5; text-wrap: pretty; }
+.link { display: inline-block; padding: 12px 0; font-size: 17px; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; }
+.link:hover { text-decoration-thickness: 3px; }
+.step-icon { display: block; flex: none; overflow: visible; }
+.points { font-size: 17px; line-height: 1.45; }
+.points li { padding: 13px 0; border-top: 1px solid var(--rule, #c9bb95); }
+
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+::selection { background: var(--lime); color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto; }
+	*, *::before, *::after { animation: none !important; transition: none !important; }
+}

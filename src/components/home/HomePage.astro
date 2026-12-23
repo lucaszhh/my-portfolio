@@ -1,0 +1,25 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { home, type Lang } from "../../data/home";
+import Ai from "./Ai.astro";
+import Automatic from "./Automatic.astro";
+import Digital from "./Digital.astro";
+import Hero from "./Hero.astro";
+import Paper from "./Paper.astro";
+import Teacher from "./Teacher.astro";
+
+interface Props {
+	lang: Lang;
+}
+const { lang } = Astro.props;
+const t = home[lang];
+---
+
+<Layout lang={lang} title={t.meta.title} description={t.meta.description} translated>
+	<Hero t={t} />
+	<Paper t={t.paper} />
+	<Digital t={t.digital} />
+	<Automatic t={t.automatic} />
+	<Ai t={t.ai} />
+	<Teacher t={t.teacher} />
+</Layout>

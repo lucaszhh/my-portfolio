@@ -19,6 +19,13 @@
 
 Este repositorio contiene el código fuente de mi portafolio personal. Está diseñado como un sitio estático de altísimo rendimiento (**Astro SSG**), optimizado para tiempos de carga inmediatos, accesibilidad y una estética moderna orientada al desarrollo frontend y de agentes de IA.
 
+## 🗂️ Dónde está cada cosa
+
+- `src/data/home.ts`: todos los textos de la portada, en español e inglés.
+- `src/components/home/`: las secciones de la portada (`/` en español, `/en/` en inglés).
+- `src/styles/global.css`: colores, tipografías y estilos compartidos.
+- `src/assets/portraits/`: retrato de estudio, recortado.
+
 ## 🛠️ Stack Tecnológico
 
 - **Framework**: [Astro](https://astro.build/) (Static Site Generation / Islands Architecture)

@@ -1,0 +1,66 @@
+---
+import type { HomeContent } from "../../data/home";
+import Chapter from "./Chapter.astro";
+
+interface Props {
+	t: HomeContent["automatic"];
+}
+const { t } = Astro.props;
+---
+
+<Chapter step="automatic" title={t.title} lede={t.lede}>
+	<div class="system">
+		<div>
+			<h3 class="display">{t.system.heading}</h3>
+			<p class="text">{t.system.text}</p>
+		</div>
+		<svg role="img" aria-label={t.system.drawingAlt} viewBox="0 0 420 120">
+			<rect width="150" height="52" rx="26" fill="#1A1610" /><rect x="42" y="23" width="66" height="6" rx="3" fill="#F5ECD9" />
+			<rect x="166" width="94" height="52" rx="26" fill="#D3F03C" /><circle cx="234" cy="26" r="20" fill="#1A1610" />
+			<rect x="277" y="1" width="142" height="50" rx="25" fill="#FFFBF1" stroke="#1A1610" stroke-width="2" /><rect x="298" y="23" width="58" height="6" rx="3" fill="#8D8269" />
+			<circle cx="26" cy="94" r="26" fill="#1A1610" /><circle cx="90" cy="94" r="26" fill="#2B35F0" /><circle cx="154" cy="94" r="26" fill="#F4472B" /><circle cx="218" cy="94" r="26" fill="#FF9FD0" />
+		</svg>
+	</div>
+
+	<div class="heading">
+		<h3 class="display">{t.agents.heading}</h3>
+		<p class="text">{t.agents.text}</p>
+	</div>
+	<div class="lead">
+		<p class="display">{t.agents.lead}</p>
+		<p>{t.agents.leadText}</p>
+	</div>
+	<ol>
+		{
+			t.agents.list.map((agent, i) => (
+				<li style={`--i:${i}`}>
+					<h4>{agent.title}</h4>
+					<p>{agent.text}</p>
+				</li>
+			))
+		}
+	</ol>
+</Chapter>
+
+<style>
+	h3 { font-size: 34px; }
+	.system { display: flex; flex-wrap: wrap; align-items: center; gap: 28px 48px; margin-bottom: 40px; padding: clamp(22px, 3vw, 36px); border-radius: 20px; background: var(--paper); }
+	.system > * { flex: 1 1 min(100%, 320px); min-width: 0; }
+	.system .text { margin-top: 10px; }
+	svg { display: block; height: auto; }
+	.heading { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 40px; margin-bottom: 24px; }
+	.heading > * { flex: 1 1 min(100%, 320px); }
+	.heading h3 { font-size: 40px; }
+	.lead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; padding: 22px 28px; border-radius: 20px; background: var(--ink); color: var(--cream); font-size: 17px; }
+	.lead .display { font-size: 28px; }
+	ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 36px; }
+	li { position: relative; padding: 22px; border-radius: 20px; background: var(--paper); animation: lit 7.5s ease calc(var(--i) * 1.5s) infinite; }
+	li::before { content: ""; position: absolute; left: 50%; top: -36px; width: 3px; height: 36px; margin-left: -1.5px; background: var(--ink); }
+	h4 { font-size: 21px; font-weight: 700; margin-bottom: 8px; }
+	li p { font-size: 16px; line-height: 1.4; }
+	@media (max-width: 900px) {
+		ol { grid-template-columns: minmax(0, 1fr); margin-top: 12px; }
+		li::before { display: none; }
+	}
+	@keyframes lit { 0%, 16% { background: var(--lime); } 22%, 100% { background: var(--paper); } }
+</style>

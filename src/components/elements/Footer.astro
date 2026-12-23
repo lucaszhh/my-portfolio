@@ -1,23 +1,30 @@
 ---
 import { links } from "../../data/links";
+import { home, type Lang } from "../../data/home";
 
-const year = new Date().getFullYear();
-const { email, linkedin, github } = links;
+interface Props {
+	lang: Lang;
+}
+const { lang } = Astro.props;
+const t = home[lang].contact;
+const { email, linkedin, github, whatsapp } = links;
+const cvHref = "/Frontend Engineer - Lucas Zarandon.pdf";
 ---
 
-<footer class="flex flex-col gap-4 border-t border-line py-10 text-sm text-subtle sm:flex-row sm:items-center sm:justify-between">
-    <p class="font-mono text-xs">
-        © {year} Lucas Zarandón · Built with Astro, Tailwind and Geist
-    </p>
-    <ul class="flex items-center gap-5">
-        <li>
-            <a class="transition-colors hover:text-fg" href={github.href} target="_blank" rel="noopener noreferrer">GitHub</a>
-        </li>
-        <li>
-            <a class="transition-colors hover:text-fg" href={linkedin.href} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        </li>
-        <li>
-            <a class="transition-colors hover:text-fg" href={email.href}>Email</a>
-        </li>
-    </ul>
+<footer id="contact">
+	<h2 class="display">{t.title}</h2>
+	<a class="email" href={email.href}>{email.label}</a>
+	<ul aria-label={t.links}>
+		<li><a class="link" href={linkedin.href}>LinkedIn</a></li>
+		<li><a class="link" href={github.href}>GitHub</a></li>
+		<li><a class="link" href={whatsapp.href}>WhatsApp</a></li>
+		<li><a class="link" href={cvHref} hreflang="en" download="Lucas Zarandon - Frontend Engineer.pdf">{t.cv}</a></li>
+	</ul>
 </footer>
+
+<style>
+	footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; margin: 12px 0 24px; padding: clamp(28px, 4vw, 48px); border-radius: var(--radius); background: var(--blue); color: var(--cream); }
+	h2.display { font-size: clamp(38px, 5vw, 64px); }
+	.email { padding: 16px 24px; border-radius: 999px; background: var(--lime); color: var(--ink); font-size: 17px; font-weight: 600; }
+	ul { display: flex; flex-wrap: wrap; gap: 0 28px; width: 100%; }
+</style>

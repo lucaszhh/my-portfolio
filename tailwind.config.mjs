@@ -3,7 +3,6 @@ const token = (name) => `rgb(var(--${name}) / <alpha-value>)`;
 
 export default {
 	content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}'],
-	darkMode: 'class',
 	theme: {
 		extend: {
 			colors: {
@@ -19,8 +18,9 @@ export default {
 				danger: token('danger'),
 			},
 			fontFamily: {
-				sans: ['"Geist Variable"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-				mono: ['"Geist Mono Variable"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+				sans: ['"Archivo Variable"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+				display: ['Sansita', 'Georgia', 'serif'],
+				mono: ['ui-monospace', 'SFMono-Regular', 'monospace'],
 			},
 			maxWidth: {
 				page: '76rem',

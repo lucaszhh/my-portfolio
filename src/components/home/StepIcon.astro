@@ -1,0 +1,15 @@
+---
+export type StepName = "paper" | "digital" | "automatic" | "ai";
+interface Props {
+	name: StepName;
+	class?: string;
+}
+const { name, class: className } = Astro.props;
+---
+
+<svg aria-hidden="true" viewBox="0 0 120 120" class:list={["step-icon", className]}>
+	{name === "paper" && (<g><path d="M26 10h50l22 22v78H26z" fill="#FFFBF1" stroke="#1A1610" stroke-width="5" stroke-linejoin="round" /><path d="M76 10v22h22" fill="none" stroke="#1A1610" stroke-width="5" stroke-linejoin="round" /><path d="M40 52h44M40 68h44M40 84h28" stroke="#1A1610" stroke-width="5" stroke-linecap="round" /></g>)}
+	{name === "digital" && (<g><rect x="32" y="8" width="56" height="104" rx="12" fill="#FFFBF1" stroke="#1A1610" stroke-width="5" /><rect x="44" y="26" width="32" height="24" rx="4" fill="#2B35F0" /><path d="M44 64h32M44 78h20" stroke="#1A1610" stroke-width="5" stroke-linecap="round" /><circle cx="60" cy="98" r="4" fill="#1A1610" /></g>)}
+	{name === "automatic" && (<g><path d="M60 32v22M60 54H28v26M60 54h32v26" fill="none" stroke="#1A1610" stroke-width="5" stroke-linejoin="round" /><circle cx="60" cy="24" r="16" fill="#FFFBF1" stroke="#1A1610" stroke-width="5" /><rect x="12" y="78" width="32" height="32" rx="7" fill="#FFFBF1" stroke="#1A1610" stroke-width="5" /><rect x="76" y="78" width="32" height="32" rx="7" fill="#FFFBF1" stroke="#1A1610" stroke-width="5" /></g>)}
+	{name === "ai" && (<g><path d="M12 24h96v62H58l-24 22V86H12z" fill="#D3F03C" stroke="#1A1610" stroke-width="5" stroke-linejoin="round" /><path d="M60 36c3 13 6 16 19 19-13 3-16 6-19 19-3-13-6-16-19-19 13-3 16-6 19-19z" fill="#1A1610" /></g>)}
+</svg>

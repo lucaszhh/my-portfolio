@@ -1,0 +1,19 @@
+---
+import type { HomeContent } from "../../data/home";
+
+interface Props {
+	t: HomeContent["teacher"];
+}
+const { t } = Astro.props;
+---
+
+<section id="about" aria-labelledby="about-title">
+	<h2 id="about-title" class="display">{t.title}</h2>
+	<p>{t.text}</p>
+</section>
+
+<style>
+	section { display: flex; flex-wrap: wrap; align-items: end; gap: 24px 56px; padding: 88px 8px; }
+	h2 { flex: 1 1 min(100%, 460px); }
+	p { flex: 1 1 min(100%, 340px); font-size: 20px; line-height: 1.5; }
+</style>

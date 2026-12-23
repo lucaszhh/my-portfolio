@@ -1,0 +1,33 @@
+---
+import StepIcon, { type StepName } from "./StepIcon.astro";
+
+interface Props {
+	step: StepName;
+	title: string;
+	lede: string;
+}
+const { step, title, lede } = Astro.props;
+---
+
+<section id={step} class:list={["chapter", `chapter--${step}`]} aria-labelledby={`${step}-title`}>
+	<header>
+		<StepIcon name={step} />
+		<div>
+			<h2 id={`${step}-title`} class="display">{title}</h2>
+			<p class="lede">{lede}</p>
+		</div>
+	</header>
+	<slot />
+</section>
+
+<style>
+	.chapter { margin-top: 12px; border-radius: var(--radius); padding: clamp(24px, 4.4vw, 56px); }
+	.chapter--paper { background: var(--paper); }
+	.chapter--digital { background: var(--blue); color: var(--cream); }
+	.chapter--automatic { background: var(--pink); }
+	.chapter--ai { background: var(--ink); color: var(--cream); }
+	header { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 36px; margin-bottom: clamp(28px, 4vw, 48px); }
+	header :global(.step-icon) { width: clamp(84px, 10vw, 132px); height: clamp(84px, 10vw, 132px); }
+	header > div { flex: 1 1 min(100%, 420px); min-width: 0; }
+	.lede { margin-top: 14px; max-width: 36em; font-size: clamp(18px, 1.7vw, 21px); line-height: 1.45; }
+</style>
