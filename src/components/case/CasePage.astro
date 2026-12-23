@@ -2,8 +2,14 @@
 import { Image } from "astro:assets";
 import activities from "../../assets/cases/cumbre-actividades.png";
 import topic from "../../assets/cases/cumbre-tema.png";
+import documentos from "../../assets/cases/mxm-documentos.png";
+import inicio from "../../assets/cases/mxm-inicio.png";
+import menu from "../../assets/cases/mxm-menu.png";
+import turno from "../../assets/cases/mxm-turno.png";
+import { playStore } from "../../data/links";
 import { caseHref, cases, labels, type CaseSlug } from "../../data/cases";
-import type { Lang } from "../../data/home";
+import { home, type Lang } from "../../data/home";
+import Phone from "../home/Phone.astro";
 import Layout from "../../layouts/Layout.astro";
 
 interface Props {
@@ -20,6 +26,16 @@ const shots =
 		? [
 				{ src: topic, alt: lang === "es" ? "Un tema de Cumbre: la teoría a la izquierda y sus actividades a la derecha" : "A Cumbre topic: theory on the left and its activities on the right" },
 				{ src: activities, alt: lang === "es" ? "Tarjetas de actividades de Cumbre: verdadero o falso, crucigrama y palabreo" : "Cumbre activity cards: true or false, crossword and word guess" },
+			]
+		: [];
+const es = lang === "es";
+const phones =
+	slug === "mendoza-por-mi"
+		? [
+				{ src: inicio, name: es ? "Inicio" : "Home", alt: home[lang].paper.shotAlt },
+				{ src: menu, name: es ? "Menú" : "Menu", alt: es ? "Menú de la app: documentos, turnos, trámites, salud, deudas y pagos" : "App menu, in Spanish: documents, appointments, procedures, health, debts and payments" },
+				{ src: turno, name: es ? "Nuevo turno" : "New appointment", alt: es ? "Pantalla para elegir un turno, con buscador y una lista de opciones" : "Screen to pick an appointment, in Spanish, with a search field and a list of options" },
+				{ src: documentos, name: es ? "Mis documentos" : "My documents", alt: es ? "Pantalla de documentos: matrícula, certificado de alumno regular y aptitud psicofísica" : "Documents screen, in Spanish: professional license, student certificate and fitness certificate" },
 			]
 		: [];
 ---
@@ -39,6 +55,15 @@ const shots =
 		</header>
 
 		{shots.length > 0 && <div class="shots">{shots.map((shot) => <Image src={shot.src} alt={shot.alt} widths={[480, 760, 1150]} sizes="(max-width: 760px) 100vw, 620px" />)}</div>}
+
+		{
+			phones.length > 0 && (
+				<section class="block mustard" aria-label={es ? "Pantallas de la app" : "App screens"}>
+					<div class="phones">{phones.map((phone) => <figure><Phone src={phone.src} alt={phone.alt} /><figcaption>{phone.name}</figcaption></figure>)}</div>
+					<p class="rating">{home[lang].paper.rating} <a class="link" href={playStore}>{home[lang].paper.ratingLink}</a></p>
+				</section>
+			)
+		}
 
 		<div class="pair">
 			<section class="block paper"><h2 class="display">{l.context}</h2>{c.context.map((p) => <p>{p}</p>)}</section>
@@ -91,6 +116,10 @@ const shots =
 	.paper { background: var(--paper); }
 	.pink { background: var(--pink); }
 	.lime { background: var(--lime); }
+	.mustard { background: var(--mustard); }
+	.phones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2.4vw, 32px); }
+	figcaption { margin-top: 10px; font-size: 16px; font-weight: 600; text-align: center; }
+	.block > .rating { max-width: none; margin-top: 24px; font-size: clamp(19px, 1.8vw, 22px); font-weight: 600; }
 	.open { padding-inline: 8px; }
 	h1 { max-width: 16em; font-size: clamp(38px, 5.6vw, 72px); line-height: 1; letter-spacing: -0.015em; }
 	h2.display { margin-bottom: 16px; font-size: clamp(30px, 3.6vw, 46px); line-height: 1; }
@@ -101,9 +130,10 @@ const shots =
 	.stack { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
 	.stack li { padding: 6px 14px; border-radius: 999px; background: var(--cream); color: var(--ink); font-size: 15px; font-weight: 600; }
 	.pair, .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-	.shots img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+	.shots img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: var(--radius); }
 	.decisions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 12px; }
 	@media (min-width: 1000px) { .decisions.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+	@media (min-width: 1000px) { .decisions:not(.three) li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 	.decisions li { padding: 28px; border-radius: 20px; background: var(--paper); }
 	.decisions p { margin-top: 10px; font-size: 17px; }
 	.decisions .cost { padding-top: 10px; border-top: 1px solid #c9bb95; }
@@ -117,6 +147,7 @@ const shots =
 	.next { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 28px; padding: 20px 8px; }
 	@media (max-width: 760px) {
 		.pair, .shots, .layers { grid-template-columns: minmax(0, 1fr); }
+		.phones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 		.layers { gap: 12px; }
 		.layers:not(.roles) li + li::before { left: 50%; top: -12px; width: 3px; height: 12px; }
 		.layers.roles li + li::before { display: none; }

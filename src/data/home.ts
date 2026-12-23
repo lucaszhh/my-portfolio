@@ -9,11 +9,11 @@ export interface HomeContent {
 	steps: { label: string; paper: string; digital: string; automatic: string; ai: string };
 	paper: {
 		title: string; lede: string; heading: string; text: string; points: Point[];
-		link: string; caseLink: string; dotsAlt: string; dotsCaption: string; paths: string[]; destination: string;
+		link: string; caseLink: string; dotsAlt: string; dotsCaption: string; shotAlt: string; rating: string; ratingLink: string;
 	};
 	digital: {
 		title: string; lede: string;
-		cumbre: { heading: string; text: string[]; link: string; caseLink: string; shotAlt: string };
+		cumbre: { heading: string; text: string; link: string; caseLink: string; shotAlt: string };
 		animals: { choique: string; lechucita: string };
 		onaf: { heading: string; text: string; link: string; drawingAlt: string };
 		local: { heading: string; oroNegro: string; fuego: string; rincon: string };
@@ -27,9 +27,8 @@ export interface HomeContent {
 		title: string; lede: string; heading: string; text: string; points: Point[];
 		demo: { question: string; reply: string; ticketLabel: string; ticket: string; result: string; note: string };
 	};
-	teacher: { title: string; text: string };
 	experience: { title: string; jobs: { role: string; place: string; dates: string; impact: string }[] };
-	contact: { title: string; text: string; write: string; links: string; cv: string };
+	contact: { title: string; text: string; place: string; write: string; links: string; cv: string };
 }
 
 export const home: Record<Lang, HomeContent> = {
@@ -46,7 +45,7 @@ export const home: Record<Lang, HomeContent> = {
 			stack: "React · Next.js · TypeScript",
 			cv: "Descargar CV",
 			from: "Del", paper: "PAPEL", to: "a la", ai: "IA.",
-			intro: "Construí, en un equipo de dos desarrolladores, una plataforma que llegó a más de 400 instituciones educativas. Hoy lidero el frontend de una app con más de 600.000 usuarios.",
+			intro: "Lidero el frontend de Mendoza por Mí, la app de gobierno con más de 600.000 usuarios. Antes construí Cumbre con otro desarrollador, de cero a más de 400 instituciones educativas.",
 			cta: "Escribime",
 			portraitAlt: "Lucas mirando a cámara con una sonrisa leve, camisa crema abierta y remera blanca",
 		},
@@ -59,25 +58,22 @@ export const home: Record<Lang, HomeContent> = {
 			points: [
 				{ title: "Un buscador para todo.", text: "La gente busca lo que necesita sin saber qué oficina lo maneja." },
 				{ title: "Muchas entradas.", text: "El buscador, el menú y el chatbot llevan al mismo lugar." },
-				{ title: "Descargas más livianas.", text: "Mejoré cómo el sitio carga sus recursos." },
 				{ title: "Accesible.", text: "Ayudas para quienes ven, leen o se mueven distinto." },
 			],
 			link: "Ver Mendoza por Mí",
 			caseLink: "Cómo lo hicimos",
 			dotsAlt: "600 puntos, cada uno representa mil usuarios",
-			dotsCaption: "Más de 600.000 personas. Cada punto son mil.",
-			paths: ["Buscador", "Menú", "Chatbot"],
-			destination: "Tu turno",
+			dotsCaption: "Más de 600.000 usuarios. Cada punto son mil.",
+			shotAlt: "Inicio de Mendoza por Mí: el buscador arriba, los próximos turnos, los trámites pendientes y el botón del chatbot",
+			rating: "El equipo logró 4,9 en Google Play, con más de 5.400 opiniones (dic. 2026).",
+			ratingLink: "Ver en Google Play",
 		},
 		digital: {
 			title: "Después, que dé gusto\u00a0usarlo",
 			lede: "Pasar algo a una pantalla no alcanza. Tiene que sentirse hecho para la gente que lo usa.",
 			cumbre: {
 				heading: "Cumbre, inglés con acento mendocino",
-				text: [
-					"Una plataforma para aprender inglés en las escuelas de Mendoza, con personajes inspirados en la fauna local. La hicimos desde cero entre dos desarrolladores, una diseñadora UX/UI y una artista visual.",
-					"Arranqué el backend en Django y el frontend en Next.js, y desarrollé 27 tipos de actividades que se corrigen solas. En mi etapa llegó a más de 400 instituciones educativas y 40.000 usuarios.",
-				],
+				text: "Una plataforma para aprender inglés en las escuelas de Mendoza. La hicimos desde cero entre dos desarrolladores, una diseñadora UX/UI y una artista visual. Desarrollé 27 tipos de actividades que se corrigen solas. En mi etapa llegó a más de 400 instituciones educativas y 40.000 usuarios.",
 				link: "Ver Cumbre",
 				caseLink: "Cómo lo hicimos",
 				shotAlt: "Pantalla de Cumbre con tarjetas de actividades: verdadero o falso, crucigrama y palabreo",
@@ -101,20 +97,20 @@ export const home: Record<Lang, HomeContent> = {
 			lede: "Cuando algo funciona, lo convierto en un sistema, para que el equipo use su tiempo en lo nuevo.",
 			system: {
 				heading: "Un sistema de diseño",
-				text: "46 componentes y 184 tokens, de Figma a npm. Nadie diseña dos veces el mismo botón.",
+				text: "46 componentes y 184 tokens, de Figma a npm, con Storybook y más de 140 tests. Nadie diseña dos veces el mismo botón.",
 				drawingAlt: "Piezas de interfaz: un botón, un interruptor, un campo y colores",
 			},
 			agents: {
 				heading: "Un orquestador, muchos especialistas",
 				text: "Hice 16 de las 23 skills y 9 de los 10 flujos de agentes que usa el equipo todos los días. Una persona aprueba el plan antes de escribir código.",
 				lead: "Orquestador",
-				leadText: "Lee la tarea, elige al especialista, revisa el resultado",
+				leadText: "Lee la tarea y elige al especialista",
 				list: [
-					{ title: "Explorador", text: "Conoce las reglas del repo, Figma y los contratos de la API" },
-					{ title: "Arquitecto", text: "Escribe el plan: módulos, contratos y estados" },
+					{ title: "Explorador", text: "Lee el repo, Figma y la API" },
+					{ title: "Arquitecto", text: "Escribe el plan" },
 					{ title: "Una persona", text: "Aprueba el plan o lo devuelve" },
-					{ title: "Programador", text: "Construye lo que dice el plan, en Next.js o NestJS" },
-					{ title: "Revisor", text: "Controla convenciones, tipos y accesibilidad" },
+					{ title: "Programador", text: "Construye lo que dice el plan" },
+					{ title: "Revisor", text: "Controla tipos y accesibilidad" },
 				],
 			},
 		},
@@ -124,10 +120,9 @@ export const home: Record<Lang, HomeContent> = {
 			heading: "Lidero el chatbot",
 			text: "Estoy a cargo de lo que sabe el asistente de Mendoza por Mí y de cómo responde.",
 			points: [
-				{ title: "Conocimiento.", text: "Escribo y mantengo la documentación que lee." },
-				{ title: "Respuestas.", text: "Defino las reglas y la lógica detrás de cada una." },
-				{ title: "Conversaciones.", text: "Las estudio a fondo para encontrar dónde falla." },
-				{ title: "Tickets.", text: "En proceso: vincularlos con las conversaciones, para que el chatbot aprenda de lo que no pudo resolver." },
+				{ title: "Conocimiento y respuestas.", text: "Mantengo la documentación que lee y defino las reglas de cada respuesta." },
+				{ title: "Conversaciones.", text: "Las estudio para encontrar dónde falla." },
+				{ title: "Tickets.", text: "En proceso: vincularlos con las conversaciones, para que aprenda de lo que no pudo resolver." },
 			],
 			demo: {
 				question: "No me aparece el turno",
@@ -138,22 +133,19 @@ export const home: Record<Lang, HomeContent> = {
 				note: "Ejemplo ilustrativo, no son datos reales de usuarios.",
 			},
 		},
-		teacher: {
-			title: "Antes de todo esto, fui profe",
-			text: "Les enseñé a programar a más de 400 personas. En un aula ves enseguida cuando alguien se pierde. Sigo construyendo con esa cara en mente.",
-		},
 		experience: {
 			title: "Dónde trabajé",
 			jobs: [
 				{ role: "Referente de frontend", place: "Necta, Mendoza por Mí", dates: "Ago. 2025 a hoy", impact: "Migración de Vite a Next.js, sistema de diseño de 46 componentes y chatbot, en una app con más de 600.000 usuarios." },
-				{ role: "Frontend y backend", place: "Necta, Cumbre", dates: "Sept. 2024 a ago. 2025", impact: "Plataforma educativa desde cero, con 27 tipos de actividades que se corrigen solas." },
+				{ role: "Frontend Engineer", place: "Necta, Cumbre", dates: "Sept. 2024 a ago. 2025", impact: "Plataforma educativa desde cero. Trabajé en el frontend en Next.js, arranqué el backend en Django y desarrollé 27 tipos de actividades que se corrigen solas." },
 				{ role: "Desarrollo de productos", place: "Freelance", dates: "Mar. 2024 a hoy", impact: "ONAF, venta de pasajes, cartas digitales y reservas, desde el pedido hasta la puesta en marcha." },
-				{ role: "Profesor de programación", place: "Municipalidad de Godoy Cruz", dates: "Oct. 2022 a sept. 2024", impact: "Cuatro cursos de desarrollo web certificados por la UTN, con más de 400 estudiantes." },
+				{ role: "Profesor de programación", place: "Municipalidad de Godoy Cruz", dates: "Oct. 2022 a sept. 2024", impact: "Cuatro cursos de desarrollo web certificados por la UTN, con más de 400 estudiantes. En un aula ves enseguida cuando alguien se pierde. Sigo construyendo con esa cara en mente." },
 			],
 		},
 		contact: {
 			title: "¿Buscás frontend con criterio de producto?",
 			text: "Contame qué están construyendo y dónde se traba.",
+			place: "Trabajo remoto desde Mendoza, Argentina (UTC-3).",
 			write: "Escribime", links: "Otros lugares donde encontrarme", cv: "Descargar CV",
 		},
 	},
@@ -170,7 +162,7 @@ export const home: Record<Lang, HomeContent> = {
 			stack: "React · Next.js · TypeScript",
 			cv: "Download résumé",
 			from: "From", paper: "PAPER", to: "to", ai: "AI.",
-			intro: "In a team of two developers, I built a platform that reached 400+ educational institutions. Today I lead the frontend of an app with 600,000+ users.",
+			intro: "I lead the frontend of Mendoza por Mí, the government app with 600,000+ users. Before that I built Cumbre with one other developer, from scratch to 400+ educational institutions.",
 			cta: "Get in touch",
 			portraitAlt: "Lucas looking at the camera with a slight smile, in an open cream shirt over a white tee",
 		},
@@ -183,25 +175,22 @@ export const home: Record<Lang, HomeContent> = {
 			points: [
 				{ title: "One search for everything.", text: "People look for what they need without knowing which office owns it." },
 				{ title: "Many ways in.", text: "The search, the menu and the chatbot lead to the same place." },
-				{ title: "Lighter downloads.", text: "I improved how the site loads its resources." },
 				{ title: "Accessible.", text: "Help for people who see, read or move differently." },
 			],
 			link: "Visit Mendoza por Mí",
 			caseLink: "How we did it",
 			dotsAlt: "600 dots, each one standing for a thousand users",
-			dotsCaption: "600,000+ people. One dot is a thousand of them.",
-			paths: ["Search", "Menu", "Chatbot"],
-			destination: "Your appointment",
+			dotsCaption: "600,000+ users. One dot is a thousand of them.",
+			shotAlt: "Mendoza por Mí home screen, in Spanish: search on top, upcoming appointments, pending procedures and the chatbot button",
+			rating: "The team earned 4.9 on Google Play, with 5,400+ reviews (Dec 2026).",
+			ratingLink: "See it on Google Play",
 		},
 		digital: {
 			title: "Then, make it worth\u00a0using",
 			lede: "Moving something to a screen is not enough. It has to feel like it was made for the people who use it.",
 			cumbre: {
 				heading: "Cumbre, English with a Mendoza accent",
-				text: [
-					"A platform for learning English in Mendoza’s schools, with characters inspired by local wildlife. We built it from scratch: two developers, a UX/UI designer and a visual artist.",
-					"I started the Django backend and the Next.js frontend, and built 27 types of self-grading activities. During my time there it reached 400+ educational institutions and 40,000 users.",
-				],
+				text: "A platform for learning English in Mendoza’s schools. We built it from scratch: two developers, a UX/UI designer and a visual artist. I built 27 types of self-grading activities. During my time there it reached 400+ educational institutions and 40,000 users.",
 				link: "Visit Cumbre",
 				caseLink: "How we did it",
 				shotAlt: "Cumbre screen with activity cards: true or false, crossword and word guess",
@@ -225,20 +214,20 @@ export const home: Record<Lang, HomeContent> = {
 			lede: "When something works, I turn it into a system, so the team can spend its time on what is new.",
 			system: {
 				heading: "A design system",
-				text: "46 components and 184 tokens, from Figma to npm. Nobody designs the same button twice.",
+				text: "46 components and 184 tokens, from Figma to npm, with Storybook and 140+ tests. Nobody designs the same button twice.",
 				drawingAlt: "Interface pieces: a button, a switch, a field and color tokens",
 			},
 			agents: {
 				heading: "One orchestrator, many specialists",
 				text: "I built 16 of the 23 skills and 9 of the 10 agent workflows the team uses every day. A person approves the plan before any code is written.",
 				lead: "Orchestrator",
-				leadText: "Reads the task, picks the specialist, checks the result",
+				leadText: "Reads the task and picks the specialist",
 				list: [
-					{ title: "Explorer", text: "Knows the repo rules, Figma and the API contracts" },
-					{ title: "Architect", text: "Writes the spec: modules, contracts and states" },
+					{ title: "Explorer", text: "Reads the repo, Figma and the API" },
+					{ title: "Architect", text: "Writes the plan" },
 					{ title: "A person", text: "Approves the plan, or sends it back" },
-					{ title: "Coder", text: "Builds what the spec says, in Next.js or NestJS" },
-					{ title: "Reviewer", text: "Checks conventions, types and accessibility" },
+					{ title: "Coder", text: "Builds what the plan says" },
+					{ title: "Reviewer", text: "Checks types and accessibility" },
 				],
 			},
 		},
@@ -248,10 +237,9 @@ export const home: Record<Lang, HomeContent> = {
 			heading: "I lead the chatbot",
 			text: "I’m in charge of what the Mendoza por Mí assistant knows and how it answers.",
 			points: [
-				{ title: "Knowledge.", text: "I write and maintain the documentation it reads." },
-				{ title: "Answers.", text: "I shape the rules and the logic behind each reply." },
-				{ title: "Conversations.", text: "I study them in depth to find where it fails." },
-				{ title: "Tickets.", text: "In progress: linking them to conversations, so the chatbot learns from what it couldn’t solve." },
+				{ title: "Knowledge and answers.", text: "I maintain the documentation it reads and set the rules for each reply." },
+				{ title: "Conversations.", text: "I study them to find where it fails." },
+				{ title: "Tickets.", text: "In progress: linking them to conversations, so it learns from what it couldn’t solve." },
 			],
 			demo: {
 				question: "My appointment doesn’t show up",
@@ -262,22 +250,19 @@ export const home: Record<Lang, HomeContent> = {
 				note: "Illustrative example, not real user data.",
 			},
 		},
-		teacher: {
-			title: "Before all this, I was a teacher",
-			text: "I taught 400+ people to code. In a classroom you see right away when someone gets lost. I still build with that face in mind.",
-		},
 		experience: {
 			title: "Where I’ve worked",
 			jobs: [
 				{ role: "Frontend lead", place: "Necta, Mendoza por Mí", dates: "Aug 2025 to today", impact: "Vite to Next.js migration, a 46-component design system and the chatbot, in an app with 600,000+ users." },
-				{ role: "Frontend and backend", place: "Necta, Cumbre", dates: "Sep 2024 to Aug 2025", impact: "A learning platform from scratch, with 27 types of self-grading activities." },
+				{ role: "Frontend Engineer", place: "Necta, Cumbre", dates: "Sep 2024 to Aug 2025", impact: "A learning platform from scratch. I worked on the Next.js frontend, started the Django backend and developed 27 types of self-grading activities." },
 				{ role: "Product development", place: "Freelance", dates: "Mar 2024 to today", impact: "ONAF, ticket sales, digital menus and bookings, from first request to launch." },
-				{ role: "Programming teacher", place: "City of Godoy Cruz", dates: "Oct 2022 to Sep 2024", impact: "Four web development courses certified by UTN, with 400+ students." },
+				{ role: "Programming teacher", place: "City of Godoy Cruz", dates: "Oct 2022 to Sep 2024", impact: "Four web development courses certified by UTN, with 400+ students. In a classroom you see right away when someone gets lost. I still build with that face in mind." },
 			],
 		},
 		contact: {
 			title: "Looking for frontend with product judgment?",
 			text: "Tell me what you’re building and where it gets stuck.",
+			place: "I work remotely from Mendoza, Argentina (UTC-3).",
 			write: "Get in touch", links: "Other places to find me", cv: "Download résumé",
 		},
 	},

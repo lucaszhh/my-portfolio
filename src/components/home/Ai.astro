@@ -54,6 +54,9 @@ const { t } = Astro.props;
 	@media (max-width: 900px) {
 		.columns { grid-template-columns: minmax(0, 1fr); }
 		.wire { display: none; }
+		.demo { gap: 12px; }
+		.row { gap: 12px 0; }
+		.result { padding: 16px 18px; font-size: 21px; }
 	}
 	@keyframes nudge { 0%, 46%, 62%, 100% { transform: none; } 54% { transform: translateX(10px); } }
 	@keyframes link { 0%, 40% { clip-path: inset(0 100% 0 0); } 52%, 95% { clip-path: inset(0); } 100% { clip-path: inset(0 100% 0 0); } }

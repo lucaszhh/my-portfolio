@@ -35,3 +35,5 @@ export const links: {
 
 export const cvHref = "/Frontend Engineer - Lucas Zarandon.pdf";
 export const cvName = "Lucas Zarandon - Frontend Engineer.pdf";
+
+export const playStore = "https://play.google.com/store/apps/details?id=gob.mendoza.mendozaxmi";

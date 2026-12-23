@@ -14,6 +14,7 @@ const { email, linkedin, github, whatsapp } = links;
 	<div class="ask">
 		<h2 class="display">{t.title}</h2>
 		<p>{t.text}</p>
+		<p class="place">{t.place}</p>
 	</div>
 	<div class="actions">
 		<a class="write" href={email.href}>{t.write}</a>
@@ -32,6 +33,7 @@ const { email, linkedin, github, whatsapp } = links;
 	h2.display { font-size: clamp(38px, 5vw, 64px); }
 	.ask { flex: 1 1 min(100%, 460px); }
 	.ask p { margin-top: 12px; font-size: 20px; line-height: 1.4; }
+	.ask .place { margin-top: 6px; font-weight: 600; }
 	.actions { display: flex; flex-wrap: wrap; gap: 10px; }
 	.actions a { padding: 14px 24px; border: 2px solid var(--cream); border-radius: 999px; font-size: 17px; font-weight: 600; }
 	.actions .write { border-color: var(--lime); background: var(--lime); color: var(--ink); }

@@ -28,19 +28,19 @@ export const cases: Record<CaseSlug, Record<Lang, CaseContent>> = {
 			title: "Mendoza por Mí: de Vite a Next.js, módulo por módulo",
 			summary: "La app de la provincia para trámites, turnos y documentos, con más de 600.000 usuarios.",
 			site: { label: "Ver Mendoza por Mí", href: "https://mxm.mendoza.gov.ar/" },
-			stack: ["Next.js", "React", "TypeScript", "Material UI", "TanStack Query", "Zod", "NextAuth", "Keycloak"],
+			stack: ["Next.js", "React", "TypeScript", "Material UI", "TanStack Query", "Zod", "NextAuth", "Keycloak", "Playwright"],
 			context: [
 				"Somos siete desarrolladores. El resto del equipo trabaja sobre todo en backend. Yo lidero el frontend, el sistema de diseño y el chatbot.",
 				"El frontend consume más de diez microservicios: turnos, trámites, encuestas, archivos, firma digital e identidad, entre otros.",
 			],
 			challenge: [
 				"La app estaba hecha en Vite. Cada pantalla pedía sus datos a su manera, combinando useState y useEffect, y la sesión vivía en Redux.",
-				"Con tantos servicios, había que ordenar cómo se piden los datos y sacar del navegador lo que toca la identidad del usuario. Sin frenar una app en uso.",
+				"Con tantos servicios, había que ordenar cómo se piden los datos, sin frenar una app en uso.",
 			],
 			decisions: [
 				{
 					title: "Next.js en lugar de seguir con Vite",
-					text: "Las server actions pasan por nuestro servidor, y eso protege la identidad del usuario. Sumamos rutas anidadas por carpetas y seguimos en React, así que el equipo no empezaba de cero.",
+					text: "Con server actions, los pedidos al backend pasan por nuestro servidor. Sumamos rutas anidadas por carpetas y seguimos en React, así que el equipo no empezaba de cero.",
 					cost: "la adaptación del equipo. Fue lo más difícil de toda la migración.",
 				},
 				{
@@ -56,6 +56,11 @@ export const cases: Record<CaseSlug, Record<Lang, CaseContent>> = {
 					text: "La manejamos con NextAuth, conectado a Keycloak.",
 					cost: "mucha configuración repartida entre el middleware, el backend y el gateway.",
 				},
+				{
+					title: "Probar primero los recorridos completos",
+					text: "Tests de integración con Playwright para más de 20 flujos críticos, como crear y validar una cuenta, constituir una SAS o pedir una partida, con usuarios de distintos niveles de identidad. En cada pull request corren el build, el lint y algunos tests. La mayoría la lanzamos a mano, en local, dev, test y producción.",
+					cost: "la app tiene pocos tests unitarios y de humo.",
+				},
 			],
 			layers: {
 				title: "Las tres capas",
@@ -69,26 +74,26 @@ export const cases: Record<CaseSlug, Record<Lang, CaseContent>> = {
 			results: [
 				"Todo el frontend corre en Next.js y se conecta a más de diez microservicios con el mismo patrón.",
 				"La app móvil muestra este mismo frontend, dentro de una app hecha con React Native y Expo.",
-				"El sistema de diseño tiene 46 componentes y 184 tokens, y se instala como paquete de npm.",
+				"El sistema de diseño tiene 46 componentes, 184 tokens, Storybook y más de 140 tests. Se instala como paquete de npm.",
 			],
 		},
 		en: {
 			title: "Mendoza por Mí: from Vite to Next.js, one module at a time",
 			summary: "The province’s app for procedures, appointments and documents, with 600,000+ users.",
 			site: { label: "Visit Mendoza por Mí", href: "https://mxm.mendoza.gov.ar/" },
-			stack: ["Next.js", "React", "TypeScript", "Material UI", "TanStack Query", "Zod", "NextAuth", "Keycloak"],
+			stack: ["Next.js", "React", "TypeScript", "Material UI", "TanStack Query", "Zod", "NextAuth", "Keycloak", "Playwright"],
 			context: [
 				"We are seven developers. The rest of the team works mostly on the backend. I lead the frontend, the design system and the chatbot.",
 				"The frontend consumes more than ten microservices: appointments, procedures, surveys, files, digital signature and identity, among others.",
 			],
 			challenge: [
 				"The app was built with Vite. Each screen fetched its data in its own way, mixing useState and useEffect, and the session lived in Redux.",
-				"With that many services, we had to bring order to how data is fetched and move anything that touches the user’s identity out of the browser. Without stopping an app in use.",
+				"With that many services, we had to bring order to how data is fetched, without stopping an app in use.",
 			],
 			decisions: [
 				{
 					title: "Next.js instead of staying on Vite",
-					text: "Server actions go through our own server, which protects the user’s identity. We also got folder-based nested routes and stayed in React, so the team wasn’t starting over.",
+					text: "With server actions, backend requests go through our own server. We also got folder-based nested routes and stayed in React, so the team wasn’t starting over.",
 					cost: "getting the team used to it. It was the hardest part of the whole migration.",
 				},
 				{
@@ -104,6 +109,11 @@ export const cases: Record<CaseSlug, Record<Lang, CaseContent>> = {
 					text: "We handle it with NextAuth, connected to Keycloak.",
 					cost: "a lot of configuration spread across the middleware, the backend and the gateway.",
 				},
+				{
+					title: "Test the full journeys first",
+					text: "Integration tests with Playwright for 20+ critical flows, such as creating and verifying an account, registering a company or requesting a civil certificate, with users at different identity levels. Each pull request runs the build, the linter and some of the tests. We launch most of them by hand, in local, dev, test and production.",
+					cost: "the app has few unit and smoke tests.",
+				},
 			],
 			layers: {
 				title: "The three layers",
@@ -117,7 +127,7 @@ export const cases: Record<CaseSlug, Record<Lang, CaseContent>> = {
 			results: [
 				"The whole frontend runs on Next.js and connects to more than ten microservices with the same pattern.",
 				"The mobile app shows this same frontend, inside an app built with React Native and Expo.",
-				"The design system has 46 components and 184 tokens, and installs as an npm package.",
+				"The design system has 46 components, 184 tokens, Storybook and 140+ tests. It installs as an npm package.",
 			],
 		},
 	},
@@ -141,7 +151,7 @@ export const cases: Record<CaseSlug, Record<Lang, CaseContent>> = {
 				{ title: "CSS nativo, también para animar", text: "Todos los estilos y las animaciones están hechos con CSS, sin librerías de animación." },
 			],
 			role: [
-				{ title: "Yo", text: "Arranqué el backend en Django con su API REST, y trabajé en el frontend en Next.js durante todo el proyecto." },
+				{ title: "Yo", text: "Frontend Engineer. Trabajé en el frontend en Next.js durante todo el proyecto y arranqué el backend en Django con su API REST." },
 				{ title: "El otro desarrollador", text: "Empezó en el frontend y después tomó el backend." },
 				{ title: "Diseño", text: "Una diseñadora hizo la experiencia y la interfaz. Una artista visual creó los personajes." },
 			],
@@ -166,7 +176,7 @@ export const cases: Record<CaseSlug, Record<Lang, CaseContent>> = {
 				{ title: "Native CSS, for animation too", text: "All styles and animations are made with CSS, with no animation libraries." },
 			],
 			role: [
-				{ title: "Me", text: "I started the Django backend with its REST API, and worked on the Next.js frontend for the whole project." },
+				{ title: "Me", text: "Frontend Engineer. I worked on the Next.js frontend for the whole project, and started the Django backend with its REST API." },
 				{ title: "The other developer", text: "Started on the frontend and later took over the backend." },
 				{ title: "Design", text: "A designer shaped the experience and the interface. A visual artist created the characters." },
 			],

@@ -18,7 +18,7 @@ interface Props {
 }
 
 const siteUrl = Astro.site ?? new URL("https://lucaszarandon.vercel.app");
-const { title, description, lang = "en", alternates, canonical, ogImage = "/og.png" } = Astro.props;
+const { title, description, lang = "en", alternates, canonical, ogImage = `/og-${lang}.png` } = Astro.props;
 const canonicalUrl = new URL(canonical ?? Astro.url.pathname, siteUrl).toString();
 const ogImageUrl = new URL(ogImage, siteUrl).toString();
 ---
@@ -50,6 +50,9 @@ const ogImageUrl = new URL(ogImage, siteUrl).toString();
 		<meta property="og:locale" content={lang === "es" ? "es_AR" : "en_US"} />
 		<meta property="og:url" content={canonicalUrl} />
 		<meta property="og:image" content={ogImageUrl} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={lang === "es" ? "Lucas Zarandón. Frontend con foco en producto. Del papel a la IA." : "Lucas Zarandón. Frontend with a product mindset. From paper to AI."} />
 		<meta name="twitter:card" content="summary_large_image" />
 	</head>
 	<body>

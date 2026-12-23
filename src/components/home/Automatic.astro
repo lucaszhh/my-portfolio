@@ -59,11 +59,13 @@ const { t } = Astro.props;
 	h4 { font-size: 21px; font-weight: 700; margin-bottom: 8px; }
 	li p { font-size: 16px; line-height: 1.4; }
 	@media (max-width: 900px) {
-		ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
-		li { padding: 14px; }
-		h4 { font-size: 18px; }
+		ol { grid-template-columns: minmax(0, 1fr); gap: 6px; margin-top: 6px; }
+		li { display: grid; grid-template-columns: 124px minmax(0, 1fr); align-items: baseline; gap: 10px; padding: 11px 16px; border-radius: 14px; }
+		h4 { margin: 0; font-size: 17px; }
+		.system { margin-bottom: 28px; }
+		.heading h3 { font-size: 34px; }
+		.lead { padding: 16px; }
 		.system svg { display: none; }
-		li:last-child { grid-column: 1 / -1; }
 		li::before { display: none; }
 	}
 	@keyframes lit { 0%, 16% { background: var(--lime); } 22%, 100% { background: var(--paper); } }

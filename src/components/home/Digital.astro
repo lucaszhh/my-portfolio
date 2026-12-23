@@ -25,7 +25,7 @@ const local = [
 	<div class="cumbre">
 		<div>
 			<h3 class="display">{t.cumbre.heading}</h3>
-			{t.cumbre.text.map((text) => <p class="text">{text}</p>)}
+			<p class="text">{t.cumbre.text}</p>
 			<p class="links">
 				<a class="link" href="https://cumbre.mendoza.edu.ar/inicio">{t.cumbre.link}</a>
 				<a class="link" href={caseHref(lang, "cumbre")}>{t.cumbre.caseLink}</a>
@@ -103,11 +103,15 @@ const local = [
 	.local p { font-size: 16px; line-height: 1.4; }
 	@media (max-width: 640px) {
 		.onaf svg { display: none; }
-		.onaf { margin-top: 24px; }
+		.onaf { margin-top: 20px; }
+		.cumbre { gap: 16px; }
+		.shot { order: -1; }
+		.local-title { margin: 24px 0 12px; }
 		.local { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-		.local li { display: grid; grid-template-columns: 104px minmax(0, 1fr); }
+		.local li { display: grid; grid-template-columns: 84px minmax(0, 1fr); }
 		.local img { height: 100%; aspect-ratio: auto; }
-		.local li > div { padding: 4px 16px 14px; }
+		.local li > div { padding: 2px 14px 10px; }
+		.local .link { padding: 8px 0 4px; }
 	}
 	@keyframes grow { 0%, 100% { transform: scaleY(0.25); } 22%, 80% { transform: none; } }
 </style>

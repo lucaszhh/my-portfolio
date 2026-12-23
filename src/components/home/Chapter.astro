@@ -31,7 +31,7 @@ const { step, title, lede } = Astro.props;
 	header > div { flex: 1 1 min(100%, 420px); min-width: 0; }
 	.lede { margin-top: 14px; max-width: 36em; font-size: clamp(18px, 1.7vw, 21px); line-height: 1.45; }
 	@media (max-width: 640px) {
-		header { gap: 12px; }
-		header :global(.step-icon) { width: 60px; height: 60px; }
+		header { margin-bottom: 20px; }
+		header :global(.step-icon) { display: none; }
 	}
 </style>

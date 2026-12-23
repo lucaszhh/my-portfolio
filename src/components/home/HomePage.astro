@@ -7,7 +7,6 @@ import Digital from "./Digital.astro";
 import Experience from "./Experience.astro";
 import Hero from "./Hero.astro";
 import Paper from "./Paper.astro";
-import Teacher from "./Teacher.astro";
 
 interface Props {
 	lang: Lang;
@@ -23,5 +22,4 @@ const t = home[lang];
 	<Automatic t={t.automatic} />
 	<Ai t={t.ai} />
 	<Experience t={t.experience} />
-	<Teacher t={t.teacher} />
 </Layout>
