@@ -40,7 +40,7 @@ export const cases: Record<CaseSlug, Record<Lang, CaseContent>> = {
 			decisions: [
 				{
 					title: "Next.js en lugar de seguir con Vite",
-					text: "Con server actions, los pedidos al backend pasan por nuestro servidor. Sumamos rutas anidadas por carpetas y seguimos en React, así que el equipo no empezaba de cero.",
+					text: "Usamos el servidor de Next.js como intermediario: con server actions, los pedidos a los microservicios pasan por ahí, para proteger la identidad del usuario. Es un framework completo, con rutas anidadas por carpetas y soporte para sumar IA, y seguimos en React, así que el equipo no empezaba de cero.",
 					cost: "la adaptación del equipo. Fue lo más difícil de toda la migración.",
 				},
 				{
@@ -53,7 +53,7 @@ export const cases: Record<CaseSlug, Record<Lang, CaseContent>> = {
 				},
 				{
 					title: "La sesión, fuera de Redux",
-					text: "La manejamos con NextAuth, conectado a Keycloak.",
+					text: "Sacar Redux también fue difícil. Ahora la sesión la maneja NextAuth, conectado a Keycloak.",
 					cost: "mucha configuración repartida entre el middleware, el backend y el gateway.",
 				},
 				{
@@ -64,15 +64,15 @@ export const cases: Record<CaseSlug, Record<Lang, CaseContent>> = {
 			],
 			layers: {
 				title: "Las tres capas",
-				before: "Antes, cada componente tenía su propia función para traer datos.",
+				before: "Antes, cada componente combinaba useState y useEffect con su propia función getFetchData.",
 				items: [
 					{ name: "Hook", text: "Lo que usa la pantalla. Entrega los datos con useQuery." },
-					{ name: "Servicio", text: "Llama a la API y maneja los errores." },
-					{ name: "Repositorio", text: "Un fetch común, con la configuración de cada backend." },
+					{ name: "Servicio", text: "Llama a la API con fetch y maneja los errores con try/catch." },
+					{ name: "Repositorio", text: "Un fetch común. Acá vive toda la configuración de cada backend." },
 				],
 			},
 			results: [
-				"Todo el frontend corre en Next.js y se conecta a más de diez microservicios con el mismo patrón.",
+				"Todo el frontend corre en la última versión de Next.js y se conecta a más de diez microservicios con el mismo patrón.",
 				"La app móvil muestra este mismo frontend, dentro de una app hecha con React Native y Expo.",
 				"El sistema de diseño tiene 46 componentes, 184 tokens, Storybook y más de 140 tests. Se instala como paquete de npm.",
 			],
@@ -93,7 +93,7 @@ export const cases: Record<CaseSlug, Record<Lang, CaseContent>> = {
 			decisions: [
 				{
 					title: "Next.js instead of staying on Vite",
-					text: "With server actions, backend requests go through our own server. We also got folder-based nested routes and stayed in React, so the team wasn’t starting over.",
+					text: "We use the Next.js server as a go-between: with server actions, requests to the microservices go through it, to protect the user’s identity. It’s a complete framework, with folder-based nested routes and support for adding AI, and we stayed in React, so the team wasn’t starting over.",
 					cost: "getting the team used to it. It was the hardest part of the whole migration.",
 				},
 				{
@@ -106,7 +106,7 @@ export const cases: Record<CaseSlug, Record<Lang, CaseContent>> = {
 				},
 				{
 					title: "The session, out of Redux",
-					text: "We handle it with NextAuth, connected to Keycloak.",
+					text: "Removing Redux was hard too. Now the session is handled by NextAuth, connected to Keycloak.",
 					cost: "a lot of configuration spread across the middleware, the backend and the gateway.",
 				},
 				{
@@ -117,15 +117,15 @@ export const cases: Record<CaseSlug, Record<Lang, CaseContent>> = {
 			],
 			layers: {
 				title: "The three layers",
-				before: "Before, each component had its own function to fetch data.",
+				before: "Before, each component mixed useState and useEffect with its own getFetchData function.",
 				items: [
 					{ name: "Hook", text: "What the screen uses. It delivers the data with useQuery." },
-					{ name: "Service", text: "Calls the API and handles errors." },
-					{ name: "Repository", text: "A shared fetch, with the settings of each backend." },
+					{ name: "Service", text: "Calls the API with fetch and handles errors with try/catch." },
+					{ name: "Repository", text: "A shared fetch. This is where all the settings of each backend live." },
 				],
 			},
 			results: [
-				"The whole frontend runs on Next.js and connects to more than ten microservices with the same pattern.",
+				"The whole frontend runs on the latest version of Next.js and connects to more than ten microservices with the same pattern.",
 				"The mobile app shows this same frontend, inside an app built with React Native and Expo.",
 				"The design system has 46 components, 184 tokens, Storybook and 140+ tests. It installs as an npm package.",
 			],
