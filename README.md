@@ -9,7 +9,7 @@
 
 **Sitio web y portafolio profesional de Lucas Zarandón — Frontend Developer SSR & AI-Assisted Engineering.**
 
-[🌐 Visitar Sitio Web](https://lucaszarandon.vercel.app) · [LinkedIn](https://www.linkedin.com/in/lucas-zarandon)
+[🌐 Visitar Sitio Web](https://lucaszarandon.dev) · [LinkedIn](https://www.linkedin.com/in/lucas-zarandon)
 
 </div>
 
@@ -55,4 +55,4 @@ Abre `http://localhost:4321` en tu navegador.
 
 **Lucas Zarandón** ([@lucaszhh](https://github.com/lucaszhh))  
 Mendoza, Argentina  
-[lucaszarandon.vercel.app](https://lucaszarandon.vercel.app)
+[lucaszarandon.dev](https://lucaszarandon.dev)

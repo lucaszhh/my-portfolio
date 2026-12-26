@@ -17,8 +17,8 @@ export const links: {
     external: true,
   },
   portfolio: {
-    label: "lucaszarandon.vercel.app",
-    href: "https://lucaszarandon.vercel.app",
+    label: "lucaszarandon.dev",
+    href: "https://lucaszarandon.dev",
     external: true,
   },
   linkedin: {

@@ -5,6 +5,6 @@ import tailwind from "@astrojs/tailwind";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://lucaszarandon.vercel.app",
+  site: "https://lucaszarandon.dev",
   integrations: [react(), tailwind()]
 });

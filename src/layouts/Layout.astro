@@ -17,7 +17,7 @@ interface Props {
 	ogImage?: string;
 }
 
-const siteUrl = Astro.site ?? new URL("https://lucaszarandon.vercel.app");
+const siteUrl = Astro.site ?? new URL("https://lucaszarandon.dev");
 const { title, description, lang = "en", alternates, canonical, ogImage = `/og-${lang}.png` } = Astro.props;
 const canonicalUrl = new URL(canonical ?? Astro.url.pathname, siteUrl).toString();
 const ogImageUrl = new URL(ogImage, siteUrl).toString();

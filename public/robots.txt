@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lucaszarandon.vercel.app/sitemap.xml
+Sitemap: https://lucaszarandon.dev/sitemap.xml
