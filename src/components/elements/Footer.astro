@@ -7,7 +7,7 @@ interface Props {
 }
 const { lang } = Astro.props;
 const t = home[lang].contact;
-const { email, linkedin, github, whatsapp } = links;
+const { email, linkedin, github, instagram, whatsapp } = links;
 ---
 
 <footer id="contact">
@@ -24,6 +24,7 @@ const { email, linkedin, github, whatsapp } = links;
 		<li><a class="link" href={email.href}>{email.label}</a></li>
 		<li><a class="link" href={linkedin.href}>LinkedIn</a></li>
 		<li><a class="link" href={github.href}>GitHub</a></li>
+		<li><a class="link" href={instagram.href}>Instagram</a></li>
 		<li><a class="link" href={whatsapp.href}>WhatsApp</a></li>
 	</ul>
 </footer>

@@ -6,6 +6,7 @@ export const links: {
   portfolio: LinkItem;
   linkedin: LinkItem;
   github: LinkItem;
+  instagram: LinkItem;
 } = {
   email: {
     label: "lzarandon.dev@gmail.com",
@@ -29,6 +30,11 @@ export const links: {
   github: {
     label: "GitHub",
     href: "https://www.github.com/lucaszhh",
+    external: true,
+  },
+  instagram: {
+    label: "Instagram",
+    href: "https://instagram.com/lucaszarandon.dev",
     external: true,
   },
 };
