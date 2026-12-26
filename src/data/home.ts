@@ -139,7 +139,7 @@ export const home: Record<Lang, HomeContent> = {
 				{ role: "Referente de frontend", place: "Necta, Mendoza por Mí", dates: "Ago. 2025 a hoy", impact: "Migración de Vite a Next.js, sistema de diseño de 46 componentes y chatbot, en una app con más de 600.000 usuarios." },
 				{ role: "Frontend Engineer", place: "Necta, Cumbre", dates: "Sept. 2024 a ago. 2025", impact: "Plataforma educativa desde cero. Trabajé en el frontend en Next.js, arranqué el backend en Django y desarrollé 27 tipos de actividades que se corrigen solas." },
 				{ role: "Desarrollo de productos", place: "Freelance", dates: "Mar. 2024 a hoy", impact: "ONAF, venta de pasajes, cartas digitales y reservas, desde el pedido hasta la puesta en marcha." },
-				{ role: "Profesor de programación", place: "Municipalidad de Godoy Cruz", dates: "Oct. 2022 a sept. 2024", impact: "Cuatro cursos de desarrollo web certificados por la UTN, con más de 400 estudiantes. En un aula ves enseguida cuando alguien se pierde. Sigo construyendo con esa cara en mente." },
+				{ role: "Profesor de programación", place: "Municipalidad de Godoy Cruz", dates: "Oct. 2022 a sept. 2024", impact: "Dos años dando talleres de programación en Casa del Futuro y Conectar, cuatro de ellos certificados por la UTN, con más de 400 estudiantes. En un aula ves enseguida cuando alguien se pierde. Sigo construyendo con esa cara en mente." },
 			],
 		},
 		contact: {
@@ -256,7 +256,7 @@ export const home: Record<Lang, HomeContent> = {
 				{ role: "Frontend lead", place: "Necta, Mendoza por Mí", dates: "Aug 2025 to today", impact: "Vite to Next.js migration, a 46-component design system and the chatbot, in an app with 600,000+ users." },
 				{ role: "Frontend Engineer", place: "Necta, Cumbre", dates: "Sep 2024 to Aug 2025", impact: "A learning platform from scratch. I worked on the Next.js frontend, started the Django backend and developed 27 types of self-grading activities." },
 				{ role: "Product development", place: "Freelance", dates: "Mar 2024 to today", impact: "ONAF, ticket sales, digital menus and bookings, from first request to launch." },
-				{ role: "Programming teacher", place: "City of Godoy Cruz", dates: "Oct 2022 to Sep 2024", impact: "Four web development courses certified by UTN, with 400+ students. In a classroom you see right away when someone gets lost. I still build with that face in mind." },
+				{ role: "Programming teacher", place: "City of Godoy Cruz", dates: "Oct 2022 to Sep 2024", impact: "Two years teaching programming workshops at Casa del Futuro and Conectar, four of them certified by UTN, with 400+ students. In a classroom you see right away when someone gets lost. I still build with that face in mind." },
 			],
 		},
 		contact: {
