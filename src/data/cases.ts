@@ -15,11 +15,12 @@ interface CaseContent {
 	layers?: { title: string; before: string; items: { name: string; text: string }[] };
 	role?: { title: string; text: string }[];
 	results: string[];
+	differently?: string[];
 }
 
-export const labels: Record<Lang, { context: string; challenge: string; decisions: string; decisionsCost: string; cost: string; role: string; results: string; back: string; other: string }> = {
-	es: { context: "Contexto", challenge: "El desafío", decisions: "Qué decidimos", decisionsCost: "Qué decidimos y qué costó", cost: "Qué costó:", role: "Quién hizo qué", results: "Qué cambió", back: "Volver al inicio", other: "Otro caso:" },
-	en: { context: "Context", challenge: "The challenge", decisions: "What we decided", decisionsCost: "What we decided and what it cost", cost: "What it cost:", role: "Who did what", results: "What changed", back: "Back to home", other: "Another case:" },
+export const labels: Record<Lang, { context: string; challenge: string; decisions: string; decisionsCost: string; cost: string; role: string; results: string; differently: string; back: string; other: string }> = {
+	es: { context: "Contexto", challenge: "El desafío", decisions: "Qué decidimos", decisionsCost: "Qué decidimos y qué costó", cost: "Qué costó:", role: "Quién hizo qué", results: "Qué cambió", differently: "Qué haría distinto", back: "Volver al inicio", other: "Otro caso:" },
+	en: { context: "Context", challenge: "The challenge", decisions: "What we decided", decisionsCost: "What we decided and what it cost", cost: "What it cost:", role: "Who did what", results: "What changed", differently: "What I’d do differently", back: "Back to home", other: "Another case:" },
 };
 
 export const cases: Record<CaseSlug, Record<Lang, CaseContent>> = {
@@ -45,7 +46,8 @@ export const cases: Record<CaseSlug, Record<Lang, CaseContent>> = {
 				},
 				{
 					title: "Migrar por módulos",
-					text: "Pasamos la app de a partes, no toda junta. Cuando empezamos, el equipo era más chico que hoy.",
+					text: "Pasamos la app de a partes, no toda junta, y en el camino pasamos de JavaScript a TypeScript. Cuando empezamos, el equipo era más chico que hoy y todavía no usábamos tanto la IA.",
+					cost: "unos cuatro meses. Con cómo trabajamos hoy con IA, creo que lo haríamos en semanas.",
 				},
 				{
 					title: "Un solo camino para pedir datos",
@@ -76,6 +78,10 @@ export const cases: Record<CaseSlug, Record<Lang, CaseContent>> = {
 				"La app móvil muestra este mismo frontend, dentro de una app hecha con React Native y Expo.",
 				"El sistema de diseño tiene 46 componentes, 184 tokens, Storybook y más de 140 tests. Se instala como paquete de npm.",
 			],
+			differently: [
+				"Arrancaría con una landing page. Hoy la app no tiene.",
+				"Pondría desde el primer día el manejo de errores con error boundaries y el sistema de diseño. Hoy los tenemos, pero fueron surgiendo sobre la marcha, porque al principio no vimos el proyecto tan completo.",
+			],
 		},
 		en: {
 			title: "Mendoza por Mí: from Vite to Next.js, one module at a time",
@@ -98,7 +104,8 @@ export const cases: Record<CaseSlug, Record<Lang, CaseContent>> = {
 				},
 				{
 					title: "Migrate module by module",
-					text: "We moved the app in parts, not all at once. The team was smaller than today when we started.",
+					text: "We moved the app in parts, not all at once, and switched from JavaScript to TypeScript along the way. When we started, the team was smaller than today and we weren’t using AI that much yet.",
+					cost: "about four months. With the way we work with AI today, I think we’d do it in weeks.",
 				},
 				{
 					title: "One way to fetch data",
@@ -128,6 +135,10 @@ export const cases: Record<CaseSlug, Record<Lang, CaseContent>> = {
 				"The whole frontend runs on the latest version of Next.js and connects to more than ten microservices with the same pattern.",
 				"The mobile app shows this same frontend, inside an app built with React Native and Expo.",
 				"The design system has 46 components, 184 tokens, Storybook and 140+ tests. It installs as an npm package.",
+			],
+			differently: [
+				"I’d start with a landing page. The app still doesn’t have one.",
+				"I’d set up error handling with error boundaries and the design system from day one. We have both today, but they came up along the way, because at first we didn’t see the whole project.",
 			],
 		},
 	},

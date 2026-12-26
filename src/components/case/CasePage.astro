@@ -100,6 +100,15 @@ const phones =
 			<ul class="results">{c.results.map((item) => <li>{item}</li>)}</ul>
 		</section>
 
+		{
+			c.differently && (
+				<section class="block paper">
+					<h2 class="display">{l.differently}</h2>
+					<ul class="results">{c.differently.map((item) => <li>{item}</li>)}</ul>
+				</section>
+			)
+		}
+
 		<nav class="next" aria-label={l.other}>
 			<a class="link" href={lang === "es" ? "/" : "/en/"}>{l.back}</a>
 			<a class="link" href={caseHref(lang, otherSlug)}>{l.other} {other.title.split(":")[0]}</a>
