@@ -2,26 +2,29 @@
 import Layout from "../layouts/Layout.astro";
 ---
 
-<Layout title="Page not found — Lucas Zarandón" description="This page doesn't exist.">
+<Layout title="Página no encontrada · Lucas Zarandón" description="Esta página no existe." lang="es">
 	<section class="flex min-h-[70dvh] flex-col justify-center py-24">
-		<h1 class="display max-w-2xl text-5xl md:text-6xl">
-			This route isn't in the spec.
-		</h1>
+		<h1 class="display max-w-2xl text-5xl md:text-6xl">Esta página no existe.</h1>
 		<p class="mt-5 max-w-prose text-lg text-muted">
-			The page you're looking for doesn't exist or was moved.
+			Puede que el enlace esté mal escrito o que la página se haya movido.
+		</p>
+		<p class="mt-2 max-w-prose text-lg text-muted" lang="en">
+			This page doesn't exist or was moved.
 		</p>
 		<div class="mt-9 flex flex-wrap gap-3">
 			<a
-				href="/en/"
+				href="/"
 				class="inline-flex h-11 items-center rounded-full bg-accent px-5 text-sm font-medium text-accent-fg transition hover:brightness-110 active:scale-[0.98]"
 			>
-				Back to home
+				Volver al inicio
 			</a>
 			<a
-				href="/en/#paper"
+				href="/en/"
+				lang="en"
+				hreflang="en"
 				class="inline-flex h-11 items-center rounded-full border border-line px-5 text-sm font-medium text-fg transition hover:border-fg/30 active:scale-[0.98]"
 			>
-				See my work
+				Go to the English version
 			</a>
 		</div>
 	</section>
